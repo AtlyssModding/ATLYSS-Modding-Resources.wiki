@@ -1,1 +1,3 @@
-Welcome to the ATLYSS Modding Resources wiki!
+The goal of this wiki will be to provide resources specific for ATLYSS modding for users and creators alike to help reduce the restriction and divide caused by scattered resources, by either putting all of them in one place or providing directions to their location.
+
+As of writing, you can get started with [ATLYSS Library Resources](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/ATLYSS-Library-Resources) for links of programmer and creator libraries.
