@@ -47,4 +47,19 @@ What the FFMPEG command is actually doing:
 - If using the Stereo batch file: Downmixing channels above Left and Right into conventional 2 channel Stereo, or maintaining the existing Stereo channels. If the file is Mono, it will convert it into Stereo by duplicating the single channel to the Left and Right channels, this is probably not very good when done this way and you shouldn't likely need to be doing that anyway.
 - Encoding the file as Vorbis OGG at 96Kbps VBR. You could also use Opus OGG ("libopus") but I don't think it would make much difference on the file size ultimately.
 
-I have recently been using [**Axiom UI**](https://axiomui.github.io/) which is pretty similar to all of this, but with a fancier UI. While easier it does take a bit more effort to set up and use, so this is the easiest and fastest method. I might write about it as it might be easier for advanced users who wish to mess with their audio files more.
+#
+## Axiom
+I have recently been using [**Axiom UI**](https://axiomui.github.io/) which is pretty similar to all of this, but with a fancier UI. While easier it does take a bit more effort to set up and use than the earlier method. This is for advanced users who want to get fancier, I personally used it for downmixing my things to Mono after running into issues with the scripts. I also suggest looking into [Audacity](https://www.audacityteam.org/download/) for editing and as a bonus, [MP3Tag](https://www.mp3tag.de/en/download.html) as a dedicated tool for removing metadata.
+
+1. Download Axiom from their Github: https://github.com/MattMcManis/Axiom/releases/tag/v1.9.6.1-alpha. If you didn't install FFMPEG earlier, you can get it in their release.
+2. Extract the zip you got and run `axiom.exe`, you may read the other files they provided such as instructions, or make a shortcut to this as you might use it frequently.
+3. Once you have it open, you may be a little overwhelmed, but we'll focus just on the top and right side of the screen. In the "Format" section change the "Container" to OGG and move on to the "Audio section", here we will want to change the following:
+- Audio Codec: Vorbis
+- Channel: Either Stereo or Mono, or just leave it on "Copy"
+- Quality: Custom -> 96
+- Sample Rate: 44.1K
+4. Click on "Input" in the top left and choose the file you want to convert, if you want to do batch conversions, you can need to enable "Batch" in the bottom right and then select the folder of your choice.
+5. Repeat for "Output", more necessary for Batch. I suggest making a "Input" and "Output" folder somewhere on your PC and making a backup of your audios first.
+6. Convert. If everything went well, you should now have a Vorbis OGG file with 96kbps and 44.1K sample rate with either 1 or 2 audio channels.
+
+As a last tip, you can use the presets feature to skip doing all of this every time.
