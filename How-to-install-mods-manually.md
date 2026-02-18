@@ -31,12 +31,12 @@ If you got past installing BepInEx manually, then you should probably have a bas
 
 3. Extract the mods, most code mods are just insensitive DLL files that can be placed anywhere in the folder. You can use `extract to "..."` on the zip folder and that should be good enough for most things, the format is `AUTHOR-MOD-VERSION` if you are curious.
 
-`icon.png`, `manifest.json`, `README.md`, and `CHANGELOG.md`, are metadata files used to upload the mods on Thunderstore, you can get rid of these if you so wish, only mod-related use case would be `icon.png` for MapLoader who uses them as sprites, and maybe `manifest.json` for Homebrewery, read the "Disabling" section.
+`icon.png`, `manifest.json`, `README.md`, and `CHANGELOG.md`, are metadata files used to upload the mods on Thunderstore, you can get rid of these if you so wish, only mod-related use cases would be `icon.png` and `manifest.json`, icon.png for MapLoader to use as a sprite, and maybe manifest.json for [Homebrewery](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-install-mods-manually#disabling)
 
-Besides the aforementioned metadata files. Some mods may package their files into a `plugins` and `config` (which are the same folders BepInEx has) to allow for mod managers to correctly sort out files. Most mods will automatically generate their CFG files, so packaging them is a niche case. But the ones that do will most likely require them to be there. For the plugins folder it will vary depending on how vital it is to the folder structure.
+Besides the aforementioned metadata files. Some mods may package their files into a `plugins` and sometimes `config` (which are the same folders BepInEx has) to allow for mod managers to correctly sort out files, most mods generate their CFG files automatically and won't need this. But the ones that do will most likely require them to be there. For the plugins folder it will vary depending on how vital it is to the folder structure.
 
 Here is a brief list of mods that rely on a special folder structure to load.
-- Homebrewery: If it doesn't detect a `plugins` and `config` folder in `Catman232-Homebrewery`, then it will expect content packs in the plugins folder to be `Folder-HomebreweryFiles`. If it does detect those two folders, it will then expect the folders to be `Folder-plugins-HomebreweryFiles`, which is the same behaviour of the `config\ContentPacks` folder, you should be installing your Homebrewery content packs through that anyways. (Don't forget to remove the version numbers!)
+- Homebrewery: If it doesn't detect a `plugins` and `config` folder in `Catman232-Homebrewery`, then it will expect content packs in the plugins folder to be `Folder\HomebreweryFiles`. If it does detect those two folders, it will then expect the folders to be `Folder\plugins\HomebreweryFiles`, which is the same behaviour of the `config\ContentPacks` folder, you should be installing your Homebrewery content packs through that anyways. (Don't forget to remove the version numbers!)
 - Atlyss Emote Wheel: The emote files will need to be put in a `EmotePackages` folder, that is the only requirement.
 - CustomQuests: The quest files will need to be put in a `CustomQuests-Files` folder, that is the only requirement.
 
@@ -55,3 +55,6 @@ Using mod managers automates installing and managing mods, unfortunately modding
 
 #
 ## Configuration
+Your configuration files will probably be locatable in `ATLYSS\BepInEx\config` in the CFG format, since that is what BepInEx generally uses. I suggest a text program like [Notepad++](https://notepad-plus-plus.org/) to make editing easier.
+
+There isn't much to do here. Just click "Manual download" on [**LogReductionConfig**](https://thunderstore.io/c/atlyss/p/AtlyssModding/LogReductionConfig/) on Thunderstoree and put it in your config folder, this will give you our slightly modified, community BepInEx configuration file, useful for if you installed from either Thunderstore or Github.
