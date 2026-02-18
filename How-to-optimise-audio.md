@@ -6,11 +6,11 @@ It is also worth noting that we're aiming to optimise file size here. RAM usage 
 ---
 ### FFMPEG
 Before we start, you'll want to get FFMPEG first: https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.7z \
-Extract the zip and put the "bin" folder somewhere permanent, since we'll be using the path to it for the Environment Variables. We're only really using ``ffmpeg.exe``, I don't think you strictly need to keep any of the other files, which are for other usecases and file conversion templates. Just make sure you can get the file path for ``ffmpeg.exe`` itself.
+Extract the zip and put the "bin" folder somewhere permanent, since we'll be using the path to it for the Environment Variables. We're only really using ``ffmpeg.exe``, I don't think you strictly need to keep any of the other files, which are for other use cases and file conversion templates. Just make sure you can get the file path for ``ffmpeg.exe`` itself.
 
 ---
 ### Batch Scripts
-You'll need these batch script files, you can either paste them into a text editor and save them as .bat or download this: [Batch Scripts.zip](https://github.com/user-attachments/files/24394061/Batch.Scripts.zip)
+You'll need these batch script files, you can either paste them into a text editor and save them as .bat or download this: [Batch Scripts.zip](../raw/main/Wiki%20Dump/Batch%20Scripts.zip)
 
 **Mono**
 ```bat
