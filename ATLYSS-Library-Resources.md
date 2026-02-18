@@ -1,5 +1,3 @@
-In the current state of modding, there is room for various talents, 2D art, 3D modelling, sound design, music composition, programming, etc. Regardless of your interests or skills, there is probably something for you.
-
 # Programmer Libraries
 - [**EasySettings**](https://thunderstore.io/c/atlyss/p/Nessie/EasySettings/)
 - [**CodeYapper**](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/CodeYapper/)
