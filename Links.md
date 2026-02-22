@@ -1,5 +1,8 @@
 ## Thunderstore
 - [**Thunderstore page for ATLYSS**](https://thunderstore.io/c/atlyss/)
+  - [**Upload package**](https://thunderstore.io/c/atlyss/create/)
+- [**Manifest Validator**](https://thunderstore.io/tools/manifest-v1-validator/)
+- [**Markdown Preview**](https://thunderstore.io/tools/markdown-preview/)
 - [**Thunderstore Github page**](https://github.com/thunderstore-io/Thunderstore)
 - [**Thunderstore Wiki**](https://wiki.thunderstore.io/)
   - [Creating a package](https://wiki.thunderstore.io/mods/creating-a-package)
