@@ -1,6 +1,6 @@
 ## Thunderstore
 - [**Thunderstore page for ATLYSS**](https://thunderstore.io/c/atlyss/)
-- [Thunderstore Github page](https://github.com/thunderstore-io/Thunderstore)
+- [**Thunderstore Github page**](https://github.com/thunderstore-io/Thunderstore)
 - [**Thunderstore Wiki**](https://wiki.thunderstore.io/)
   - [Creating a package](https://wiki.thunderstore.io/mods/creating-a-package)
   - [Packaging your mods](https://wiki.thunderstore.io/mods/packaging-your-mods)
@@ -12,7 +12,7 @@
 #
 ## Mod Managers
 - [**r2modman**](https://thunderstore.io/c/atlyss/p/ebkr/r2modman/) | ([**Github page**](https://github.com/ebkr/r2modmanPlus))
-- [Thunderstore Mod Manager](https://www.overwolf.com/app/thunderstore-thunderstore_mod_manager?) | ([Github page]())
+- [Thunderstore Mod Manager](https://www.overwolf.com/app/thunderstore-thunderstore_mod_manager?)
 - [Gale Mod Manager](https://thunderstore.io/c/atlyss/p/Kesomannen/GaleModManager/) | ([Github page](https://github.com/Kesomannen/gale))
 
 #
