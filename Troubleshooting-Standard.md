@@ -1,6 +1,4 @@
-# Troubleshooting Standard
-A brief on troubleshooting modded ATLYSS. Generally speaking, this is for getting help.
-
+Brief guide on troubleshooting modded ATLYSS. Generally speaking, this is for getting help.
 ## LogOutput
 When you boot up a game with BepInEx (BIE), it will open a console that'll write logs from Unity and mods, info, errors, warnings, etc. This file should almost always be available and be the first priority when troubleshooting. It can be found as `LogOutput.LOG` file in the root folder of BIE, or you can copy it to clipboard with your mod manager:
 1. Open your mod manager and select the profile (probably "Default")
