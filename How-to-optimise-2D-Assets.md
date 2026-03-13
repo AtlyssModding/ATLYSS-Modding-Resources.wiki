@@ -18,13 +18,14 @@ For item icons, the UI will rescale them to 32X32 but when you drop them or use 
 3. Turn off all the boxes you get, use "Save Defaults" if you would like.
 4. Don't mess with anything else unless you know what it is, and then export!
 
-And done, we did the most basic form of it. My PNG from earlier went from 7.1MB to 4.88MB while looking the exact same!
+And done, we did the most basic form of it. My PNG from earlier went from 7.1MB to 4.88MB while looking the exact same!\
+Note: Overwrite, which is above "Export As..." uses the same settings you have set!
 #
 ## More Image Data
 These can be found in "Image" and "Layer", they're extras you can mess with as well for optimisation.
 - **Image**
-  - `Precision:` Should never be anything more than "8 bit integer".
-  - `Mode:` If you want to be fancy, you can change the mode from RGB to Indexed and have GIMP generate an optimal palette with 2-256 colours. Be careful with this as it can affect image quality by reducing colours.
+  - `Precision`: Should never be anything more than "8 bit integer".
+  - `Mode`: If you want to be fancy, you can change the mode from RGB to Indexed and have GIMP generate an optimal palette with 2-256 colours. Be careful with this as it can affect image quality by reducing colours.
 - `Layer` -> `Transparency:` If the texture does not (or should not) feature any translucency or transparent areas, you can use "Remove Alpha Channel".
 
 Combining these together on my 7.1MB image:
