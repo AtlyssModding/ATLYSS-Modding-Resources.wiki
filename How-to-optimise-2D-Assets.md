@@ -26,7 +26,7 @@ These can be found in "Image" and "Layer", they're extras you can mess with as w
 - **Image**
   - `Precision`: Should never be anything more than "8 bit integer".
   - `Mode`: If you want to be fancy, you can change the mode from RGB to Indexed and have GIMP generate an optimal palette with 2-256 colours. Be careful with this as it can affect image quality by reducing colours.
-- `Layer` -> `Transparency:` If the texture does not (or should not) feature any translucency or transparent areas, you can use "Remove Alpha Channel".
+- `Layer` -> `Transparency`: If the texture does not (or should not) feature any translucency or transparent areas, you can use "Remove Alpha Channel".
 
 Combining these together on my 7.1MB image:
 - 4096X4096 with RGB mode: 4.47MB
