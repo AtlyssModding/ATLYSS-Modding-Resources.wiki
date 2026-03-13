@@ -2,7 +2,7 @@ ATLYSS is an offline game with online support through Steam, so save data is loc
 #
 ## Backuping Saves
 1. Open your Steam Library and find ATLYSS.
-2. Right click on the game, hover over "Manage", then click "Brose local files".
+2. Right click on the game, hover over "Manage", then click "browse local files".
 3. Go into "ATLYSS_Data", then "profileCollections". Optionally you can backup the "Settings" folder as well.
 4. Select and copy all files or just the whole folder.
 5. Create a new folder on your PC, anywhere works, just have it easy to access like using a bookmark.
@@ -27,17 +27,120 @@ To edit save data in ATLYSS, we will need to understand JSON terminology and how
 1. [**Backuping Saves**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#backuping-saves). First back them up and get to the folder.
 2. Right click on the character or bank file you want to write, then open with the text program you want to use. These files don't have extensions so you can't use "Always use this app to open...".
 
-And done, we can begin understanding file editing in just a moment, first a few things.
+And done, we can begin understanding file editing in just a moment, first a couple things.
 - You can't edit character data while playing as them, first exit, edit the character in question, load another character then exit, and then reenter the character. Or simply reopen the game.
   - This logic doesn't apply to Spike's storage, just have the UI closed before saving edits.
 - You can't use file editing to truly exploit, everything you can do is doable by a regular player.
+
+For JSON:
+- Every JSON file starts and ends with braces (`{}`). Each property is stored in quotations followed by a colon (`"":`).
+- JSON is cap sensitive but format insensitive, as long as you put things in their braces and brackets (`[]`).
+- If there's more than 1 property, the previous line has to be followed by a comma (`,`) except the last one. 
+  - Right-facing braces/brackets ignore this, while left-facing ones may need it. The properties inside of these containers follow the same rule.
 - Here are the names of the data types we'll be editing and a basic explanation of how they function:
-  - `String`:
-  - `Integer`:
-  - `Float`:
-  - `Object`:
-  - `Array`:
-  - `Boolean`:
+  - `Boolean`: Booleans only have 2 states, `false` or `true`. Usually means disable/enable.
+  - `String`: Strings store text and numbers in quotations (`""`). 
+  - `Integer`: Integers only accept flat numbers including zero, but the value cannot start with zero: `00`, `01`, etc.
+  - `Float`: Floats accept decimal numbers and are often small numbers that are multiplied.
+  - `Array`: Arrays start and end with brackets inside of the primary braces, they're containers for storing multiples of the same data type.
+  - `Object`: Objects are additional braces inside of the primary braces, they can store all previous data types.
+    - Arrays and Objects can contain each other.
+#
+### _inventoryProfile & _heldItemStorage
+<details><summary><b>(CLICK ME)</b></summary>
+
+```json
+    "_inventoryProfile": [
+        {
+            "_itemName": "Newfold Halo",
+            "_quantity": 1,
+            "_maxQuantity": 1,
+            "_slotNumber": 0,
+            "_modifierID": 0,
+            "_damageTypeOverride": 0,
+            "_useDamageTypeOverride": false,
+            "_isEquipped": false,
+            "_isAltWeapon": false
+        },
+        {
+            "_itemName": "Wood Daggers",
+            "_quantity": 1,
+            "_maxQuantity": 1,
+            "_slotNumber": 0,
+            "_modifierID": 0,
+            "_damageTypeOverride": 0,
+            "_useDamageTypeOverride": false,
+            "_isEquipped": true,
+            "_isAltWeapon": false
+        }
+    ],
+```
+*Array with Objects*\
+This is the first thing that applies to both `atl_characterProfile_X` and `atl_itemBank`, so I'll explain it carefully.
+- `"_itemName":` The *identifier* of the item, also acts as the display name. What you see in-game is the ID used here, except for [**Homebrewery**]().
+- `"_quantity":` Stack amount of the item.
+- `"_maxQuantity":` The stack limit, this value cannot be edited and the game will auto-correct it. 
+  - All equipment (weapons, shields, helmets, capes, chestpieces, leggings, and rings) have a maximum of 1.
+  - Most consumables are 99 except Profession Tools, Scrolls, and Tomes (1), and Tomes of Experience (5).
+  - Most trade items are 99 except Angela's Tear, Soul Pearl, and Experience Bond (1), and Bronze Arrows (999). 
+  - Mods: Homebrewery sets the cap of Dye items to 99. [AtlyssItemStackMod](https://thunderstore.io/c/atlyss/p/Severnarch/AtlyssItemStackMod/) sets all item caps to 999 during runtime.
+- `"_slotNumber":` The position of the item in your inventory, accepts values 0-23 and sorts left to right.
+  - NO clue how equipment, consumables, and trade items sort rn.
+  - If "_isEquipped" is true for gear, this value is always 0.
+- `"_modifierID":` Exclusive to equipment. The enchantment modifier of the item, if any. Usually obtained from Vivian (Enchanter), or from chest RNG.
+  - 0: No enchantment.
+  - 1: Guardian.
+  - 2: Killer.
+  - 3: Magical.
+  - 4: Precise.
+  - 5: Lively (weapons won't give the presented stats).
+  - 6: Manafont (weapons won't give the presented stats).
+  - 7: Energetic.
+    - While You can enchant Exotics to Legendary inside of `_heldItemStorage`, the `_inventoryProfile` will remove it, they won't give the stats regardless.
+- `"_damageTypeOverride":` Exclusive to weapons. Determines what scaling the weapon uses. Exclusive to Vivian.
+- `"_useDamageTypeOverride":` Must be set to true for the previous property to have effect.
+  - 0: Default scaling.
+  - 1: Dexterity. 
+  - 2: Magic.
+  - 3: Strength.
+- `"_isEquipped":` Exclusive to equipment. The check for when an item is equipped, having more than one of the same item have this set to true just causes issues.
+- `"_isAltWeapon":` Exclusive to weapons. The check for whether the item is in slot #2 or not, "Lock Weapon" uses the one that's false (slot #1).
+  - Despite looking the same, the `_heldItemStorage` Arrays don't use `_isEquipped` and `_isAltWeapon`, the former will make the item invisible and non-interactable.
+</details>
+
+#
+### _vanityStruct
+<details><summary><b>(CLICK ME)</b></summary>
+
+```json
+    "_vanityStruct": {
+        "_helmTag": "",
+        "_helmModifier": 0,
+        "_chestTag": "",
+        "_chestModifier": 0,
+        "_leggingTag": "",
+        "_leggingModifier": 0,
+        "_capeTag": "",
+        "_capeModifier": 0,
+        "_ringTag": "",
+        "_ringModifier": 0,
+        "_weaponTag": "",
+        "_weaponModifier": 0,
+        "_damageOverride_mainWep": 0,
+        "_useDamageOverride_mainWep": false,
+        "_altWeaponTag": "",
+        "_altWeaponModifier": 0,
+        "_damageOverride_altWep": 0,
+        "_useDamageOverride_altWep": false,
+        "_shieldTag": "",
+        "_shieldModifier": 0
+    },
+```
+*Object*\
+As far as I can tell as of 12026.a3, only `"_helmTag"`, `"_chestTag"`, `"_leggingTag"`, `"_capeTag"`, and `"_shieldTag"` are used, the rest do absolutely nothing.\
+This is where your vanity illusions are stored, assigning a item adds it by its name as the identifier.
+</details>
+
 #
 ### _waypointAttunementProfile
 <details><summary><b>(CLICK ME)</b></summary>
@@ -51,8 +154,8 @@ And done, we can begin understanding file editing in just a moment, first a few 
         ""
     ],
 ```
-*Array*\
-This is where all your consumables on the quick item bar in the bottom right are stored, assigning a consumable here adds it by its name as the ID. 
+*Array with Strings*\
+This is where all your consumables on the bottom right hotbar are stored, assigning a consumable adds it by its name as the identifier.
 </details>
 
 #
@@ -62,9 +165,9 @@ This is where all your consumables on the quick item bar in the bottom right are
 ```json
     "_dialogIntroProfile": [],
 ```
-*Array*\
-This is where all your NPC dialogue intros are saved, when you interact with an NPC for the first time they will have a special one-time intro and be stored here!\
-As of 12026.a3, there are 16 intros:
+*Array with Strings*\
+This is where all your NPC introductions are saved, when you interact with an NPC for the first time they might have a special one-time dialogue and be stored here.\
+As of 12026.a3, this applies to 16 NPCs:
 ```json
     "_dialogIntroProfile": [
         "Angela",
@@ -85,22 +188,22 @@ As of 12026.a3, there are 16 intros:
         ""
     ],
 ```
-- "Angela" = In Sanctum at her library.
-- "Sally" = In Sanctum at her nook.
-- "Enok" = In Sanctum at his barracks.
-- "Zuula" = In Arcwood Pass at Chapel of the Elders.
-- "Ammagon" = In Bularr Fortress at Ammagon's Hut.
-- "Vivian" = In Sanctum at her hub.
-- "Torta" = In Sanctum Lake.
-- "Ruka" = In Sanctum outside of Enok's barracks.s
-- "Skrit" = Behind Sally's nook.
-- "Frankie" = In Arcwood Pass at Chapel of the Elders.
-- "Craig" = In Wall of the Stars.
-- "Mad Statue" = In Sanctum Courtyard (portal in a tunnel at spawn).
-- "Spike" = In Sally's nook.
-- "Trip" = In Sanctum (besides Ruka), at Arcwood Pass (Chapel of the Elders), and Wall of the Stars (next to Craig).
-- "Mirror of Illusion" = Inside Angela's library at the back.
-- "" = Dungeon portals, at Sanctum Catacombs or Crescent Grove.
+- `"Angela":` In Sanctum at her library.
+- `"Sally":` In Sanctum at her nook.
+- `"Enok":` In Sanctum at his barracks.
+- `"Zuula":` In Arcwood Pass at Chapel of the Elders.
+- `"Ammagon":` In Bularr Fortress at Ammagon's Hut.
+- `"Vivian":` In Sanctum at her hub.
+- `"Torta":` In Sanctum Lake.
+- `"Ruka":` In Sanctum outside of Enok's barracks.s
+- `"Skrit":` Behind Sally's nook.
+- `"Frankie":` In Arcwood Pass at Chapel of the Elders.
+- `"Craig":` In Wall of the Stars.
+- `"Mad Statue":` In Sanctum Courtyard (portal in a tunnel at spawn).
+- `"Spike":` In Sally's nook.
+- `"Trip":` In Sanctum (besides Ruka), at Arcwood Pass (Chapel of the Elders), and Wall of the Stars (next to Craig).
+- `"Mirror of Illusion":` Inside Angela's library at the back.
+- `"":` Dungeon portals, at Sanctum Catacombs or Crescent Grove.
 
 The citizen NPCs in Sanctum, and the badge merchantss in both Sanctum Catacombs and Crescent Grove, do not have an intro entry.\
 Any other entries are likely from old/new updates, older versions of [Homebrewery](https://thunderstore.io/c/atlyss/p/Catman232/Homebrewery/), or from [MapLoader](https://thunderstore.io/c/atlyss/p/FireNoobsta/MapLoader/) custom NPCs.
@@ -113,8 +216,8 @@ Any other entries are likely from old/new updates, older versions of [Homebrewer
 ```json
     "_waypointAttunementProfile": [],
 ```
-*Array*\
-This is where all your waypoints are saved, when you attune a waypoint in-game it will be added to the World portal and stored here!\
+*Array with Strings*\
+This is where all your waypoints are saved, when you attune a waypoint in-game it will be added to the World portal and stored here.\
 As of 12026.a3, there are 6 waypoints:
 ```json
     "_waypointAttunementProfile": [
@@ -126,12 +229,12 @@ As of 12026.a3, there are 6 waypoints:
         "wallstar00"
     ],
 ```
-- "sanctum" = Sanctum.
-- "catacmbs" = Sanctum Catacombs in Arcwood Pass.
-- "ckeep0" = Crescent Keep.
-- "ckeep2" = Crescent Grove as part of Crescent Keep.
-- "bularr00" = Bularr Fortress.
-- "wallstar00" = Wall of the Stars.
+- `"sanctum":` Sanctum.
+- `"catacmbs":` Sanctum Catacombs in Arcwood Pass.
+- `"ckeep0":` Crescent Keep.
+- `"ckeep2":` Crescent Grove as part of Crescent Keep.
+- `"bularr00":` Bularr Fortress.
+- `"wallstar00":` Wall of the Stars.
 
 Any other entries are likely from old/new updates, or from [MapLoader](https://thunderstore.io/c/atlyss/p/FireNoobsta/MapLoader/).
 </details>
@@ -149,8 +252,8 @@ Any other entries are likely from old/new updates, or from [MapLoader](https://t
         false
     ],
 ```
-*Array*\
-Just an array of booleans for the quest tracker visibility toggle.
+*Array with booleans*\
+Unused.
 </details>
 
 #
@@ -164,8 +267,8 @@ Just an array of booleans for the quest tracker visibility toggle.
     "_isNewCharacter": true
 ```
 *Boolean*
-- "_isWeaponLocked" = The toggle for "Lock Weapon" in the player inventory UI. Having it enabled locks you to weapon #1 and use both hotbars freely.
-- "_isAltWeaponEquipped" = The toggle for when weapon #2 is equipped.
-- "_isEmptySlot" = I don't know when this is used but setting it to true completely ghosts the character, UI and buttons treat them like nothing is there but the character model still shows up, and the save data is still valid.
-- "_isNewCharacter" = The toggle for playing Angela's intro, enabled once when the character is created and turns itself off after loading.
+- "_isWeaponLocked": The toggle for "Lock Weapon" in the player inventory UI. Having it enabled locks you to weapon #1 and use both hotbars freely.
+- "_isAltWeaponEquipped": The toggle for when weapon #2 is selectede.
+- "_isEmptySlot": I don't know when this is used but setting it to true completely ghosts the character, UI and buttons treat them like nothing is there but the character model still shows up, and the save data is still valid.
+- "_isNewCharacter": The toggle for playing Angela's intro, enabled once when the character is created and turns itself off after loading.
 </details>
