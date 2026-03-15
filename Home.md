@@ -4,7 +4,7 @@ Goal of this wiki will be to provide modding resources for ATLYSS for both users
 #
 ## How to
 - [...backup saves & file editing](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing)
-- [...optimise 2D assets](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing)
+- [...optimise 2D assets](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-optimise-2D-Assets)
 - [...optimise audio](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-optimise-audio)
 ## Misc (WIP)
 - [Troubleshooting Standard](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/Troubleshooting-Standard)
