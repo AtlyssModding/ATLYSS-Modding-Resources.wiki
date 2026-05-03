@@ -16,3 +16,34 @@ You should now be able to connect a debugger (VS / Rider) or a profiler to the g
 3. Launch the game.
 4. In the profiler's target selection next to the record button, select `Local => WindowsPlayer => the game instance identified by the device name, local IP and port`.
 5. Stop / start again the recording by pressing Record.
+
+<img src="../blob/main/Wiki%20Dump/Profiler/image.png" alt="Image" width="900"/>\
+If you've done everything right, you should see something like this. The profiler will be able to show you the time spent within the various lifecycle callbacks of the game's scripts, and other data such as GUI processing, memory usage, etc.
+## Configuring the Profiler
+This gives you a high level overview of CPU usage, it can't go deeper than that since the profiler can't do deep instrumentation for a finished build. However, in some cases you'll want to use markers to segment your code into chunks and analyze each of them separately. To do so, you'll need to do the following:
+- Add to your mod's `.csproj` the following conditional definition, this allows profiler markers to actually work and not be skipped by the compiler due to `ConditionalAttribute`. If you want, you can make it apply both to Debug and Release builds by removing the `Condition`:
+```xml
+<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+  <DefineConstants>
+    <!--
+    -->ENABLE_PROFILER;<!-- For Unity's ProfileMarkers to actually emit calls
+    -->
+  </DefineConstants>
+</PropertyGroup>
+```
+[**Example usage: ModAudio.csproj**](https://github.com/Marioalexsan/AtlyssModAudio/blob/8be9fde89ad3fcb8936265f1c825d38004609f44/ModAudio/ModAudio.csproj#L28)
+- In your code, declare a new marker somewhere. For example:
+```cs
+private static readonly ProfilerMarker _executeUpdate = new ProfilerMarker("ModAudio Update() execute script updates");
+```
+- Surround a code block you want to segment with Begin() and End(). For example:
+```cs
+ if (!string.IsNullOrEmpty(pack.Config.PackScripts.Update) && pack.Script != null)
+{
+  _executeUpdate.Begin();
+  pack.Script.ExecuteUpdate();
+  _executeUpdate.End();
+}
+```
+[**Example usage: ModAudio/AudioEngine.cs**](https://github.com/Marioalexsan/AtlyssModAudio/blob/8be9fde89ad3fcb8936265f1c825d38004609f44/ModAudio/AudioEngine.cs#L252)
+- Recompile and install the mod, then launch the game and attach the profiler.
