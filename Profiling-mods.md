@@ -47,3 +47,6 @@ private static readonly ProfilerMarker _executeUpdate = new ProfilerMarker("ModA
 ```
 [**Example usage: ModAudio/AudioEngine.cs**](https://github.com/Marioalexsan/AtlyssModAudio/blob/8be9fde89ad3fcb8936265f1c825d38004609f44/ModAudio/AudioEngine.cs#L252)
 - Recompile and install the mod, then launch the game and attach the profiler.
+
+All available development runner counters as provided by `ProfilerRecorderHandle.GetAvailable()`.\
+[**debug_mode_counters_available.txt**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/blob/main/Wiki%20Dump/Profiler/debug_mode_counters_available.txt)
