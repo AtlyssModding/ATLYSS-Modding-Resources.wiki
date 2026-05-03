@@ -29,6 +29,7 @@
 - [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan.
 - [**ATLYSS Template**](https://github.com/Nestorboy/ATLYSS-Template) by Nestorboy.
 - [**Modded ATLYSS Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) by ZeinaKC.
+- [ContentPacks Spreadsheets](https://github.com/AtlyssModding/ContentPacks-Spreadsheets) by ZeinaKC.
 - **Programmer Library documentation**
   - [EasySettings/Examples](https://github.com/Nestorboy/ATLYSS-EasySettings/wiki/Examples)
   - [CodeTalker/Docs](https://github.com/Soggy-Pancake/CodeTalker/tree/main/Docs)
