@@ -14,28 +14,29 @@
   - [Global Rules](https://wiki.thunderstore.io/moderation/global-rules)
 #
 ## Mod Managers
-- [**r2modman**](https://thunderstore.io/c/atlyss/p/ebkr/r2modman/) | ([**Github page**](https://github.com/ebkr/r2modmanPlus))
+- [**r2modman**](https://thunderstore.io/c/atlyss/p/ebkr/r2modman/) ([**Github page**](https://github.com/ebkr/r2modmanPlus))
 - [Thunderstore Mod Manager](https://www.overwolf.com/app/thunderstore-thunderstore_mod_manager?)
-- [Gale Mod Manager](https://thunderstore.io/c/atlyss/p/Kesomannen/GaleModManager/) | ([Github page](https://github.com/Kesomannen/gale))
+- [Gale Mod Manager](https://thunderstore.io/c/atlyss/p/Kesomannen/GaleModManager/) ([Github page](https://github.com/Kesomannen/gale))
 #
 ## Discords
 - [**Thunderstore Discord Server**](https://discord.gg/tAFBAsvURm)
 - [**Atlyss Modding Central**](https://discord.gg/hQceRJ7pEW)
   - [Additional ATLYSS Servers](https://discord.com/channels/1395549829962137690/1408034942704681091) (Other servers that have modding channels)
+- [Atlyss: Map Devs](https://discord.gg/PCryMfmJGw)
 - [KisSoft Underground](https://discord.gg/QgCSxVpQ97) (Game development and news, no chats)
 #
 ## Modded ATLYSS
-- [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan
-- [**ATLYSS Template**](https://github.com/Nestorboy/ATLYSS-Template) by Nestorboy
-- [**Modded ATLYSS Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) by ZeinaKC
-- Programmer Library documentation
+- [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan.
+- [**ATLYSS Template**](https://github.com/Nestorboy/ATLYSS-Template) by Nestorboy.
+- [**Modded ATLYSS Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) by ZeinaKC.
+- **Programmer Library documentation**
   - [EasySettings/Examples](https://github.com/Nestorboy/ATLYSS-EasySettings/wiki/Examples)
   - [CodeTalker/Docs](https://github.com/Soggy-Pancake/CodeTalker/tree/main/Docs)
   - [Multitool/_Thunderstore/README.md](https://github.com/Marioalexsan/AtlyssMods/blob/main/Multitool/_Thunderstore/README.md)
-- Creator Library documentation
-  - [Homebrewery User Manual](https://github.com/Catman-232/Homebrewery/wiki/Homebrewery-User-Manual) (Needs its resources exhausted)
-  - [ModAudio/_Thunderstore/README.md](https://en.wikipedia.org/wiki/Insanity)
+- **Creator Library documentation**
+  - [Homebrewery User Manual](https://github.com/Catman-232/Homebrewery/wiki/Homebrewery-User-Manual)
+  - [ZeinaKC ModAudio Route Files/Resources](https://github.com/kittycatto1/ZeinaKC-ModAudio-Route-Files/tree/Dominant/Resources)
   - [CustomQuests/ParsedQuest.cs](https://github.com/Yavamar/CustomQuests/blob/master/ParsedQuest.cs)
     - [QuestBuilder](https://yavamar.github.io/QuestBuilder.html)
-  - [Atlyss Emote Wheel/Thunderstore](https://thunderstore.io/c/atlyss/p/SnivyXXY/Atlyss_Emote_Wheel/)
-  - [MapLoader & Prop_Placer/Atlyss Modding Map Making](https://github.com/LefiloMandering/Atlyss-Modding-Map-Making)
+  - [Atlyss Custom Emotes](https://github.com/WolfKann/Atlyss-Custom-Emotes/wiki) by WolfKann.
+  - [Atlyss Modding Map Making](https://github.com/WolfKann/Atlyss-Modding-Map-Making) by WolfKann.
