@@ -28,6 +28,7 @@
 ## Modded ATLYSS
 - [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan.
 - [**ATLYSS Template**](https://github.com/Nestorboy/ATLYSS-Template) by Nestorboy.
+- [**AtlyssTools Google Drive**](https://drive.google.com/drive/folders/1sNhPXUSaN4dt9B7GJxHZUVMRM4PldShu) by WawaTofu.
 - [**Modded ATLYSS Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) by ZeinaKC.
 - [ContentPacks Spreadsheets](https://github.com/AtlyssModding/ContentPacks-Spreadsheets) by ZeinaKC.
 - **Programmer Library documentation**
