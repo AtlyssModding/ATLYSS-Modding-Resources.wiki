@@ -42,3 +42,13 @@
     - [QuestBuilder](https://yavamar.github.io/QuestBuilder.html)
   - [Atlyss Custom Emotes](https://github.com/WolfKann/Atlyss-Custom-Emotes/wiki) by WolfKann.
   - [Atlyss Modding Map Making](https://github.com/WolfKann/Atlyss-Modding-Map-Making) by WolfKann.
+#
+## Vanilla ATLYSS
+- [**ATLYSS on Steam**](https://store.steampowered.com/app/2768430/ATLYSS/)
+  - [Steam Forums](https://steamcommunity.com/app/2768430/discussions/)
+  - [Bug Reporting](https://steamcommunity.com/app/2768430/discussions/3/)
+    - [**Kiseff Posts**](https://steamcommunity.com/sharedfiles/filedetails/?id=3717409755) by Lesserred.
+- [**ATLYSS Wiki.GG**](https://atlyss.wiki.gg/) any other websites like `atlyss.org` are unofficial or fake AI-generated scraping websites. ⚠️
+  - [Items](https://atlyss.wiki.gg/wiki/Items) - [Quests](https://atlyss.wiki.gg/wiki/Quests) - [Music](https://atlyss.wiki.gg/wiki/Music) - [Ambience](https://atlyss.wiki.gg/wiki/Ambience).
+- [**Atlyss Equipment Across Patches**](https://docs.google.com/spreadsheets/d/1-ggFqueItU0o7faS1tYxdfqKqOXdjn288-rpwaeD3bM/edit?usp=sharing) by Saito.
+- [**ATLYSS Skill Changes**](https://docs.google.com/spreadsheets/d/1fMsHTajsD_v75AY5Bw2ERSvOAltjK9YHUmGRT14DKTg/edit?usp=sharing) by Saito.
