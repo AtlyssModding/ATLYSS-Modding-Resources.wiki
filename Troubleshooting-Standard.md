@@ -11,8 +11,7 @@ It is recommended you try to get help from Atlyss Modding Central where we have 
 
 ![R2MM](../raw/main/Wiki%20Dump/Troubleshooting/r2mm.png)\
 ![TSMM](../raw/main/Wiki%20Dump/Troubleshooting/tsmm.png)\
-![Gale](../raw/main/Wiki%20Dump/Troubleshooting/gale.png")
-
+![Gale](../raw/main/Wiki%20Dump/Troubleshooting/gale.png)\
 To get the log file directly than on clipboard, go back to settings and click `Browse profile folder`, then open the `BepInEx` folder after you *installed BIE and launched the game once*.
 
 If you're manually installing mods and you set up BIE correctly, it will generate the file in the same place (the root folder). The path probably looks like this for you:\
