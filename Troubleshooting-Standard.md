@@ -1,5 +1,5 @@
-Brief guide on troubleshooting modded ATLYSS. Generally speaking, this is for getting help.
-## LogOutput
+Brief guide for getting troubleshooting help on your modded ATLYSS. Generally you should get someone else's help but you can also reference the [**Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) for possible warnings or errors.
+
 When you boot up a game with BepInEx (BIE), it will open a console that'll write logs from Unity and mods; info, errors, warnings, etc. This file should almost always be available and be the first priority when troubleshooting. It can be found as a `LogOutput.LOG` file in the root folder of BIE, or you can copy it to clipboard with your mod manager:
 1. Open your mod manager and select the profile (probably "Default").
 2. Go to settings and search "log" or click the "Debugging" tab.
