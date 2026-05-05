@@ -9,9 +9,9 @@ When you boot up a game with BepInEx (BIE), it will open a console that'll write
 It is recommended you try to get help from Atlyss Modding Central where we have a (DMable) log muncher. Invite here: https://discord.gg/hQceRJ7pEW \
 <sup>Do note your PC username may be included as a folder path, ask to share logs in DMs or use `/analyze-log` if you're worried.</sup>
 
-<img src="../raw/main/Wiki%20Dump/Troubleshooting/r2mm.png" alt="R2MM"/>\
-<img src="../raw/main/Wiki%20Dump/Troubleshooting/tsmm.png" alt="TSMM"/>\
-<img src="../raw/main/Wiki%20Dump/Troubleshooting/gale.png" alt="Gale"/>
+![R2MM](../raw/main/Wiki%20Dump/Troubleshooting/r2mm.png)\
+![TSMM](../raw/main/Wiki%20Dump/Troubleshooting/tsmm.png)\
+![Gale](../raw/main/Wiki%20Dump/Troubleshooting/gale.png")
 
 To get the log file directly than on clipboard, go back to settings and click `Browse profile folder`, then open the `BepInEx` folder after you *installed BIE and launched the game once*.
 
