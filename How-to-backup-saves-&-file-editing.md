@@ -456,7 +456,8 @@ While the inventory sorts left to right, the files sort from top (oldest) to bot
   - 5: Lively (weapons won't give the presented stats).
   - 6: Manafont (weapons won't give the presented stats).
   - 7: Energetic.
-    - It's possible to enchant Exotics to Legendary inside `_heldItemStorage` but `_inventoryProfile` will remove it. They don't give stats.
+
+It's possible to enchant Exotics to Legendary inside `_heldItemStorage` but `_inventoryProfile` will remove it. They don't give stats.
 - `"_damageTypeOverride":` Determines what scaling the weapon uses, only works on weapons.
 - `"_useDamageTypeOverride":` Must be set to true for the previous property to have effect.
   - 0: Default scaling.
