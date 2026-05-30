@@ -16,71 +16,72 @@ If you want to turn on/off Steam Cloud, do the same thing as step 2 and click "P
 ![ProfileCollections](../raw/main/Wiki%20Dump/Backups/02.png)
 
 If you enter a multiplayer lobby and your equipment turned invisible, try right-clicking and unequipping them in the inventory. Though if other parts of your character have been wiped like skills (as a result of multiplayer and not from recent updates, check in singleplayer first!) you will want to immediately close the game without allowing it to save by either clicking X on the ATLYSS window, pressing Alt+F4, or opening Task Manager (`Ctrl+Shift+Esc`) and ending the task for `ATLYSS.exe`. You can use any backup method if anything was lost, for _baks all you need to do is rename them, but first check if they're safe to use!
-#
 ### [**AutoSaver**](https://thunderstore.io/c/atlyss/p/Marioalexsan/AutoSaver/)
 If manual backups aren't your thing, _baks and Steam Cloud are unreliable, or you want another layer of safety, then you'll be interested in Marioalexsan's AutoSaver mod! [**How to install mods with managers**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-install-mods-with-managers) or [manually](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-install-mods-manually).
 #
 ## File Editing
-I once again suggest getting a text program like [**Notepad++**](https://notepad-plus-plus.org/downloads/) to make this much easier. I also advise using [**JSONLint**](https://jsonlint.com/).\
-To edit save data in ATLYSS, we will need to understand JSON terminology and how to use it. JSON is a human-readable "data interchange format", it's pretty simple once you begin to understand it!
+It is advised you get a text program like [**Notepad++**](https://notepad-plus-plus.org/downloads/) and use [**JSONLint**](https://jsonlint.com/).\
+to edit save data in ATLYSS we'll need to understand JSON terminology and how to use it, it's a human-readable "data interchange format" and is pretty simple once you begin to understand it!
 1. [**Backuping Saves**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#backuping-saves). First back them up and get to the folder.
-2. Right click on the character or bank file you want to write, then open with the text program you want to use. These files don't have extensions so you can't use "Always use this app to open...".
+2. Right click on the character or bank file you want to edit. then open them with your desired program.\
+These files don't have extensions so you can't use "Always use this app to open...".
 
-And done, we can begin understanding file editing in just a moment, first a few things.
-- You can't edit character data while playing as them. Save the edits before opening the game or have another character loaded instead.
-  - This logic doesn't apply to Spike's storage, just reopen the UI after saving edits.
-- You can't use file editing to truly exploit, everything you can do is doable by a regular player.
-- Unless externally tampered with, the game will not update any save data for characters that weren't loaded in-game, the game has a check for seeing what version the character was last played in.
+General Notes:
+- Character data can't be edited while playing as them. Save the edits before opening the game or load another character first.\
+This doesn't apply to Spike's storage which is constant, refresh the UI after saving edits.
+- You can't use file editing to "exploit", everything you can do is doable by a regular player (read [_version](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_version)).
 
-For JSON:
-- Every JSON file starts and ends with braces (`{}`). Each property is stored in quotations followed by a colon (`"":`).
-- JSON is cap sensitive but format insensitive, as long as you put things in their braces and brackets (`[]`).
-- If there's more than 1 property, the previous line has to be followed by a comma (`,`) except the last one. 
-  - Right-facing braces/brackets ignore this, while left-facing ones may need it. Containers follow the same rules.
-- Here are the names of the data types we'll be editing and a basic explanation of how they function:
-  - `Boolean`: Booleans only have 2 states, `false` or `true`. Usually means disable/enable.
-  - `String`: Strings store text and numbers in quotations (`""`). 
-  - `Integer`: Integers only accept (full) numbers including zero, but the value cannot start with zero: `00`, `01`, etc.
-  - `Float`: Floats accept decimal numbers and are often small numbers that are multiplied.
-  - `Array`: Arrays use brackets inside of the primary braces, they're containers for storing multiples of the same data type.
-  - `Object`: Objects are additional braces inside of the primary braces, they can store all previous data types.
-    - Arrays and Objects can contain each other.
+JSON Notes:
+- Symbols: Braces (`{}`). Brackets (`[]`). Quotations (`""`). Comma (`,`).
+- JSON starts and ends with either braces or brackets. Properties are written as `"name": value`.
+- JSON is case-sensitive but mostly format insensitive as long as you follow the structure rules.
+- If there's more than 1 property or value in a container, every entry except the last must end with a comma.\
+Rule of thumb: Right-facing braces/brackets don't need a comma while left-facing ones may need it.
+- Warning: JSON does not allow comments like some programming languages with `//`.
+- Here are the names of the data types we'll edit and basic explanations of their functionality:
+  - `Boolean`: Only has 2 states: `false` or `true`. Usually used for disable/enable or off/on.
+  - `String`: Stores characters inside quotations and treats them as text.
+  - `Integer`: Stores whole numbers, including negative values, but cannot contain leading zeroes like 00 or 01.
+  - `Float`: Stores decimal numbers and is often used for percentages, multipliers, or precision values.
+  - `Array`: Bracket containers used for storing lists of values.
+  - `Object`: Brace containers used for storing properties and values together.
+    - Arrays and Objects can nest other Arrays and Objects.
 #
-### _nickName
+### "_nickName"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
 "_nickName": ""
 ```
 *String*\
-Name of the character. Softer on restrictions for capitalisation and usable characters, but still limited to 18 characters.\
-For unrestricted names, check out the [AllowAnyNames](https://thunderstore.io/c/atlyss/p/Marioalexsan/AllowAnyNames/) mod.
+Character name. Softer on restrictions for capitalisation and usable characters, but still limited to 18 characters.\
 </details>
 
 #
-### _version
+### "_version"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
 "_version": ""
 ```
 *String*\
-Used for determining whenever to reset skills or not if the versions are different. 
+Record of the last version the character was played on.\
+Used by the game for major versions to reset skills upon loading. Editing the value before loading the character can prevent this.
 </details>
 
 #
-### _currency
+### "_currency"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
 "_currency": 0
 ```
 *Integer*\
-The amount of crowns you have. Accepts values ranging from 0 to 1000000 (1 million).
+Crowns counter value, accepts ranges from 0 to 1000000 (1 million).
 </details>
 
 #
-### _appearanceProfile
+### "_appearanceProfile"
 <details><summary><b><(CLICK ME)</b></summary>
 
 ```json
@@ -120,7 +121,7 @@ The amount of crowns you have. Accepts values ranging from 0 to 1000000 (1 milli
         "_brightness": 0.0,
         "_contrast": 0.0
     },
-        "_hairIsBodyColor": true,
+        "_hairIsBodyColor": false,
         "_miscColorProfile": {
         "_hue": 0.0,
         "_saturation": 0.0,
@@ -135,14 +136,16 @@ The amount of crowns you have. Accepts values ranging from 0 to 1000000 (1 milli
     }
 }
 ```
-*Object with Objects; String, Integers, Floats, Booleans*\
+*Nested Object; Boolean, String, Integer, Float, Object*\
 This object stores all of your character design properties, it is pretty big but most of them are the same in concept.
-- `"_setRaceTag":` Race of the character, accepts "Imp", "Poon", "Kubold", "Byrdle", and "Chang".
-- `"_setEye", "_setMouth", "_setHairStyle", "_setEar":, "_setTail", "_setMisc", "_setTexture":` Character body parts. Values vary across races.
-- `"_voicePitch", "_headWidth", "_muzzleWeight", "_heightWeight", "_widthWeight", "_torsoWeight", "_armWeight", "_boobWeight", "_bellyWeight", "_bottomWeight":` Character body proportion. Values vary across races.
+- `"_setRaceTag":` Character race, accepts: "Imp", "Poon", "Kubold", "Byrdle", "Chang".
+- `"_setEye", "_setMouth", "_setHairStyle", "_setEar":, "_setTail", "_setMisc", "_setTexture":`\
+Character body parts. Values vary across races.
+- `"_voicePitch", "_headWidth", "_muzzleWeight", "_heightWeight", "_widthWeight", "_torsoWeight", "_armWeight", "_boobWeight", "_bellyWeight", "_bottomWeight":`\
+Character body proportions. Values vary across races.
 - `"_displayBoobs":` Toggle for whether the character has breasts or not.
 - `"_isLeftHanded":` Flips the character model to give an illusion of being left-handed.
-- `"_helmDyeIndex":` Determines the dye for your Helmet, Chestpiece, and Leggings. If the value is invalid, this will cause a severe inventory bug.
+- `"_helmDyeIndex":` Determines the dye for your Helmet, Chestpiece, and Leggings. If the value is invalid the player inventory GUI will break: Displaying Grey as the Dye, jamming the crown counter to 9999, and merge all three inventory tabs into one, reverting to a valid value fixes this.
   - 0: Grey Dye.
   - 1: Blue Dye.
   - 2: Green Dye.
@@ -157,9 +160,11 @@ This object stores all of your character design properties, it is pretty big but
   - 11: Pink Dye.
   - 12: White Dye.
 - `"_hideHelm", "_hideCape", "_hideChest", "_hideLeggings":` Visibility toggles for equipment.
-- `"_hideVanityHelm", "_hideVanityCape", "_hideVanityChest", "_hideVanityLeggings":` Visibility toggles for vanity illusioned equipment.
+- `"_hideVanityHelm", "_hideVanityCape", "_hideVanityChest", "_hideVanityLeggings":`\
+Visibility toggles for vanity illusioned equipment.
 - `"_setSkinColorProfile":` Toggle for whether or not the hair colour is linked to the skin sliders.
-- `"_hairColorProfile", "_miscColorProfile", "_setSkinColorProfile":` Character colour values for hair, misc, and body.
+- `"_hairColorProfile", "_miscColorProfile", "_setSkinColorProfile":`\
+Character colour values for hair, misc, and body. Varies slightly across races,
   - `"_hue":` Colour value.
   - `"_saturation":` Colour intensity value.
   - `"_brightness":` Darkness to Lightness value.
@@ -167,7 +172,7 @@ This object stores all of your character design properties, it is pretty big but
 </details>
 
 #
-### _statsProfile
+### "_statsProfile"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
@@ -234,36 +239,190 @@ This object stores all of your character design properties, it is pretty big but
     ]
 }
 ```
-*Object with Arrays & Objects; Strings, Integers*\
-This object stores your character stats, quests and inventory are stored elsewhere.
+*Nested Object; Array, String, Integer, Array, Object*\
+This object stores your character stats. Quests and inventory are stored elsewhere.
 - `"_currentLevel":` Character level, currently accepts values 1-32.
-- `_classID":` Character class, accepts "Fighter", "Bandit", and "Mystic".
-- `"_classTier":` Character subclass, accepts values 0-2. As of 12026.a3 incomplete classes only give new coloured shields and sprites.
+- `_classID":` Character class, accepts: "Fighter", "Bandit", "Mystic".
+- `"_classTier":` Character subclass, accepts values 0-2.
   - 0: No subclass.
-  - Fighter: 1 is Berserker, 2 is Paladin.
-  - Bandit: 1 is Rogue, 2 is Engineer.
-  - Mystic: 1 is Magus, 2 is Bishop.
-- `"_currentExp":` Character experience, the value stops going up once the character is max level but overflow from the levelup remains.
+  - Fighter: 1 is Berserker. 2 is Paladin.
+  - Bandit: 1 is Rogue. 2 is Engineer.
+  - Mystic: 1 is Magus. 2 is Bishop.
+- `"_currentExp":` Character experience, the value stops going up after max level but overflow from the levelup remains.
 - `"_skillPoints":` Unspent skill points, tied to character level.
 - `"_attributePoints":` Unspent attribute points, tied to character level.
 - `"_attributes":`
   - `"_attributeName":` Name of the attribute.
   - `"_attributeID":` Attribute identifier.
-  - `"_attributeValue":` Amount of points spent on the attribute.
+  - `"_attributeValue":` Amount of points allocated.
 - `"_professions":`
   - `"ProfessionID":` 0 and 1 are Fishing and Mining respectively, the rest are currently unused.
-  - `"_professionXP":` Profession experience, the value stops going up once the profession is max level but overflow from the levelup remains.
-  - `"_professionLvl":` Profession level, currently accepts values 1-10.
+  - `"_professionXP":` Profession experience, the value stops going up after max level but overflow from the levelup remains.
+  - `"_professionLvl":` Profession level, accepts values 1-10.
 </details>
 
 #
-### _inventoryProfile & _heldItemStorage
+### "_skillsProfile"
+<details><summary><b>(CLICK ME)</b></summary>
+
+```json
+"_skillsProfile": {
+    "_setSkillsProfile": [
+        {
+            "_skillName": "",
+            "_skillLibraryIndex": 0,
+            "_skillUnlocked": false
+        }
+    ],
+    "_setSkillPresetProfile": {
+        "_skillPresetIndex": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "_altSkillPresetIndex": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+    "_bonusSkillProfile": [
+        {
+            "_bonusSkillTag": "",
+            "_isLearned": false
+        }
+    ]
+},
+```
+*Nested Object; Boolean, String, Array, Object*\
+Everything related to skills is stored here.
+- `_setSkillsProfile"`:
+  - `"_skillName":` The skill *identifier* and display name. What you see in-game is the ID used here.
+  - `"_skillLibraryIndex":` Sorting index for how skills are displayed in the skillbook.
+  - `"_skillUnlocked":` Check for locked skills.
+- `"_setSkillPresetProfile":`
+  - `"_skillPresetIndex":` Skills in action bar #1.
+  - `"_altSkillPresetIndex":` Skills in action bar #2.
+- `"_bonusSkillProfile":`
+  - `"_bonusSkillTag":` Skill ID.
+  - `"_isLearned":` Check for learned skills.
+</details>
+
+#
+### "_questProgressProfile"
+<details><summary><b>(CLICK ME)</b></summary>
+
+```json
+"_questProgressProfile": {
+    "_questProgressStructs": [
+        {
+            "_questTag": "",
+            "_itemProgressValues": [],
+            "_creepKillProgressValues": [],
+            "_triggerProgressValues": [],
+            "_questComplete": false,
+            "_hideQuestTrack": false
+        }
+    "_finishedQuests": []
+}
+```
+*Nested Array; Boolean, String, Integer, Array, Object*\
+Quest progress and completed quests are stored here.
+- `"_questTag":` The quest *identifier* and display name. What you see in-game is the ID used here.
+- `"_itemProgressValues":`\
+`"_creepKillProgressValues":`\
+`"_triggerProgressValues":`\
+Required items, enemy kills, and sigil triggers progress counters, they're sorted as visible in-game.
+- `"_questComplete":` Quest completion check, it can be turned on regardless of progress.
+- `"_hideQuestTrack":` Visibility toggle for quests. Currently they are per quest than per slot.
+
+As of 12026.a3, there are 66 quests:
+```json
+"_finishedQuests": [
+    "A Warm Welcome",
+    "Communing Catacombs",
+    "Diva Must Die",
+    "The Keep Within",
+    "Finding Ammagon",
+    "Tethering Grove",
+    "Ridding Slimes",
+    "Night Spirits",
+    "Cleaning Terrace",
+    "Huntin' Hogs",
+    "Ancient Beings",
+    "Wicked Wizboars",
+    "Reviling the Rageboars",
+    "Reviling more Rageboars",
+    "Facing Foes",
+    "The Voice of Zuulneruda",
+    "The Colossus",
+    "Gatling Galius",
+    "The Gall of Galius",
+    "Killing Tomb",
+    "Rattlecage Rage",
+    "Purging the Undead",
+    "Consumed Madness",
+    "Eradicating the Undead",
+    "Spiraling In The Grove",
+    "Hell In The Grove",
+    "Purging the Grove",
+    "Cleansing the Grove",
+    "Ghostly Goods",
+    "Summore' Spectral Powder!",
+    "Makin' a Mekspear",
+    "Makin' More Mekspears",
+    "Makin' a Wizwand",
+    "Makin' More Wizwands",
+    "Makin' a Vile Blade",
+    "Makin' More Vile Blades",
+    "Makin' a Golem Chestpiece",
+    "Summore' Golem Chestpieces",
+    "Makin' a Ragespear",
+    "Makin' More Ragespears",
+    "Makin' a Monolith Chestpiece",
+    "Summore' Monolith Chestpieces",
+    "Makin' a Firebreath Blade",
+    "Summore' Firebreath Blades",
+    "Makin' a Follycannon",
+    "Makin' More Follycannons",
+    "Nulversa Viscera",
+    "Nulversa, Greenversa!",
+    "Nulversa Magica",
+    "The Glyphik Booklet",
+    "Dense Ingots",
+    "Amberite Ingots",
+    "Sapphite Ingots",
+    "Call of Fury",
+    "Beckoning Foes",
+    "Focusin' in",
+    "Whatta' Rush!",
+    "Cold Shoulder",
+    "Blossom of Life",
+    "Mastery of Strength",
+    "Mastery of Dexterity",
+    "Mastery of Mind",
+    "Up and Over It",
+    "Strength and Honor",
+    "Devious Pact",
+    "Disciple of Magic"
+]
+```
+</details>
+
+#
+### "_inventoryProfile" & "_heldItemStorage"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
 "_inventoryProfile": [
     {
-        "_itemName": "Newfold Halo",
+        "_itemName": "",
         "_quantity": 1,
         "_maxQuantity": 1,
         "_slotNumber": 0,
@@ -272,32 +431,20 @@ This object stores your character stats, quests and inventory are stored elsewhe
         "_useDamageTypeOverride": false,
         "_isEquipped": false,
         "_isAltWeapon": false
-    },
-    {
-        "_itemName": "Wood Daggers",
-        "_quantity": 1,
-        "_maxQuantity": 1,
-        "_slotNumber": 0,
-        "_modifierID": 0,
-        "_damageTypeOverride": 0,
-        "_useDamageTypeOverride": false,
-        "_isEquipped": true,
-        "_isAltWeapon": false
     }
 ]
 ```
-*Array with Objects; String, Integers, Booleans*\
+*Nested Array; Object, String, Integer, Boolean, Object*\
 This is the first thing that applies to both `atl_characterProfile_X` and `atl_itemBank`, so I'll explain it carefully.
-- `"_itemName":` The *identifier* of the item, also acts as the display name. What you see in-game is the ID used here, except for [**Homebrewery**]().
-- `"_quantity":` Stack amount of the item.
-- `"_maxQuantity":` The stack limit, this value cannot be edited and the game will auto-correct it. 
-  - All equipment (weapons, shields, helmets, capes, chestpieces, leggings, and rings) have a maximum of 1.
-  - Most consumables are 99 except Profession Tools, Scrolls, and Tomes (1), and Tomes of Experience (5).
-  - Most trade items are 99 except Angela's Tear, Soul Pearl, and Experience Bond (1), and Bronze Arrows (999). 
-- `"_slotNumber":` The position of the item in your inventory, accepts values 0-23 and sorts left to right.
-  - NO clue how equipment, consumables, and trade items sort rn.
-  - If "_isEquipped" is true for gear, this value is always 0.
-- `"_modifierID":` Exclusive to equipment. The enchantment modifier of the item,. Obtained from Vivian or from loot chests.
+- `"_itemName":` The item *identifier* and display name. What you see in-game is the ID used here.
+- `"_quantity":` Item stack amount.
+- `"_maxQuantity":` Item stack limit, this value cannot be edited and the game will auto-correct it. 
+  - All equipment have a maximum of 1.
+  - Most consumables are 99 except: Profession Tools, Scrolls, Tomes.
+  - Most trade items are 99 except: Angela's Tear, Soul Pearl, Experience Bond, Bronze Arrows. 
+- `"_slotNumber":` Item positions in the inventory, accepts values 0-23/47. It's always 0 if "_isEquipped" is true.\
+While the inventory sorts left to right, the files sort from top (oldest) to bottom (newest).
+- `"_modifierID":` Item enchantment modifier, only works on equipment.
   - 0: No enchantment.
   - 1: Guardian.
   - 2: Killer.
@@ -306,20 +453,20 @@ This is the first thing that applies to both `atl_characterProfile_X` and `atl_i
   - 5: Lively (weapons won't give the presented stats).
   - 6: Manafont (weapons won't give the presented stats).
   - 7: Energetic.
-    - While You can enchant Exotics to Legendary inside of `_heldItemStorage`, the `_inventoryProfile` will remove it, they won't give the stats regardless.
-- `"_damageTypeOverride":` Exclusive to weapons and Vivian. Determines what scaling the weapon uses instead of base.
+    - It is possible to enchant Exotics to Legendary inside of `_heldItemStorage`, but `_inventoryProfile` will remove it and they won't give stats anyway.
+- `"_damageTypeOverride":` Determines what scaling the weapon uses, only works on weapons.
 - `"_useDamageTypeOverride":` Must be set to true for the previous property to have effect.
   - 0: Default scaling.
-  - 1: Dexterity. 
+  - 1: Dexterity.
   - 2: Magic.
   - 3: Strength.
-- `"_isEquipped":` Exclusive to equipment. The check for when an item is equipped. Duplicate trues just cause issues.
-- `"_isAltWeapon":` Exclusive to weapons. The check for whether the item is in slot #2 or not, "Lock Weapon" uses the one that's false (slot #1).
-  - Despite looking the same, the `_heldItemStorage` Arrays don't use `_isEquipped` and `_isAltWeapon`, the former will make the item invisible and non-interactable.
+- `"_isEquipped":` Check for equipped gear, duplicate trues causes bugs.
+- `"_isAltWeapon":` Check for weapons in slot #2, "Lock Weapon" uses slot #1.
+  - Despite looking the same, `_isEquipped` & `_isAltWeapon` won't work in storage and bug out instead.
 </details>
 
 #
-### _vanityStruct
+### "_vanityStruct"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
@@ -346,13 +493,13 @@ This is the first thing that applies to both `atl_characterProfile_X` and `atl_i
     "_shieldModifier": 0
 }
 ```
-*Object with Strings, Integers, Booleans*\
-As far as I can tell as of 12026.a3, only `"_helmTag"`, `"_chestTag"`, `"_leggingTag"`, `"_capeTag"`, and `"_shieldTag"` are used, the rest do absolutely nothing.\
-This is where your vanity illusions are stored, assigning a item adds it by its name as the identifier.
+*Object; String, Integer, Boolean*\
+As of 12026.a3 only `"_helmTag"`, `"_chestTag"`, `"_leggingTag"`, `"_capeTag"` and `"_shieldTag"` are used.\
+Vanity illusioned equipment is stored here, using item names as identifiers.
 </details>
 
 #
-### _waypointAttunementProfile
+### "_quickItemSlotProfile"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
@@ -364,19 +511,19 @@ This is where your vanity illusions are stored, assigning a item adds it by its 
    ""
 ]
 ```
-*Array with Strings*\
-This is where all your consumables on the bottom right hotbar are stored, assigning a consumable adds it by its name as the identifier.
+*String Array*\
+Consumables placed on the quick item hotbar are stored here, using item names as identifiers.
 </details>
 
 #
-### _dialogIntroProfile
+### "_dialogIntroProfile"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
 "_dialogIntroProfile": [],
 ```
-*Array with Strings*\
-This array keeps track of what NPCs with dialogue introductions you've interacted with before to skip it.\
+*String Array*\
+Keeps track of what NPCs finished their introductions for skipping them.\
 As of 12026.a3, this applies to 16 NPCs:
 ```json
 "_dialogIntroProfile": [
@@ -415,18 +562,18 @@ As of 12026.a3, this applies to 16 NPCs:
 - `"Mirror of Illusion":` Inside Angela's library at the back.
 - `"":` Dungeon portals, at Sanctum Catacombs or Crescent Grove.
 
-The citizen NPCs in Sanctum, and the badge merchantss in both Sanctum Catacombs and Crescent Grove, do not have an intro entry.
+The Orcabunny citizens and badge merchants do not have intro entries.
 </details>
 
 #
-### _waypointAttunementProfile
+### "_waypointAttunementProfile"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
 "_waypointAttunementProfile": [],
 ```
-*Array with Strings*\
-This is where all your waypoints are saved, when you attune a waypoint in-game it will be added to the World portal and stored here.\
+*String Array*\
+When you attune a waypoint in-game it'll be added to the World Portal and stored here.\
 As of 12026.a3, there are 6 waypoints:
 ```json
 "_waypointAttunementProfile": [
@@ -447,7 +594,7 @@ As of 12026.a3, there are 6 waypoints:
 </details>
 
 #
-### _questTrackToggles
+### "_questTrackToggles"
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
@@ -459,7 +606,7 @@ As of 12026.a3, there are 6 waypoints:
     false
 ]
 ```
-*Array with booleans*\
+*Boolean Array*\
 Unused.
 </details>
 
@@ -471,11 +618,11 @@ Unused.
 "_isWeaponLocked": false,
 "_isAltWeaponEquipped": false,
 "_isEmptySlot": false,
-"_isNewCharacter": true
+"_isNewCharacter": false
 ```
-*Booleans*
-- `"_isWeaponLocked":` The toggle for "Lock Weapon" in the inventory UI. When set to true it locks you to weapon #1 and use both skill bars freely.
-- `"_isAltWeaponEquipped":` The toggle for when weapon #2 is selected.
-- `"_isEmptySlot":` Unused? Setting it to true makes the game keep the player model and save data but treat the character slot as empty.
-- `"_isNewCharacter":` The check for playing Angela's intro, true when the character is first created and turns false after the character is loaded.
+*Boolean*
+- `"_isWeaponLocked":` Toggle for the "Lock Weapon" option.
+- `"_isAltWeaponEquipped":` Toggle for when weapon #2 is selected.
+- `"_isEmptySlot":` Used by game dummy objects. Turning it on practically makes the character a ghost.
+- `"_isNewCharacter":` Check for playing Angela's intro. Deactivates after the character is loaded.
 </details>
