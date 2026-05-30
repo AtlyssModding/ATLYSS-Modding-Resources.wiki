@@ -1,4 +1,8 @@
 ATLYSS is an offline game with online support through Steam, so save data is locally stored on your computer and also through Steam Cloud which is supported as well. Unfortunately due to mediocre programming and also early access nature of the game, it is very easy for players to accidentally lose progress or get their characters messed up. This guide will try to show you how to backup your saves, how to repair them if possible, and also how to take advantage of the system for your own benefits.
+
+This page has two points of interest!
+- [**Backuping Saves**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#backuping-saves)
+- [**File Editing**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#file-editing)
 #
 ## Backuping Saves
 1. Open your Steam Library and find ATLYSS.
@@ -21,17 +25,15 @@ If manual backups aren't your thing, _baks and Steam Cloud are unreliable, or yo
 #
 ## File Editing
 It is advised you get a text program like [**Notepad++**](https://notepad-plus-plus.org/downloads/) and use [**JSONLint**](https://jsonlint.com/).\
-to edit save data in ATLYSS we'll need to understand JSON terminology and how to use it, it's a human-readable "data interchange format" and is pretty simple once you begin to understand it!
+To edit save data in ATLYSS we'll need to understand JSON terminology and how to use it, it's a human-readable "data interchange format" and is pretty simple once you begin to understand it!
 1. [**Backuping Saves**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#backuping-saves). First back them up and get to the folder.
-2. Right click on the character or bank file you want to edit. then open them with your desired program.\
+2. Right click on the character or bank file you want to edit. Then open them with your desired program.\
 These files don't have extensions so you can't use "Always use this app to open...".
-
-General Notes:
-- Character data can't be edited while playing as them. Save the edits before opening the game or load another character first.\
+### General Notes:
+- Character data can't be edited while playing as them. Edit them before opening the game or open another character first.\
 This doesn't apply to Spike's storage which is constant, refresh the UI after saving edits.
-- You can't use file editing to "exploit", everything you can do is doable by a regular player (read [_version](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_version)).
-
-JSON Notes:
+- You can't really use file editing to "exploit", everything you can do is generally doable by a regular player.
+### JSON Notes:
 - Symbols: Braces (`{}`). Brackets (`[]`). Quotations (`""`). Comma (`,`).
 - JSON starts and ends with either braces or brackets. Properties are written as `"name": value`.
 - JSON is case-sensitive but mostly format insensitive as long as you follow the structure rules.
@@ -54,7 +56,7 @@ Rule of thumb: Right-facing braces/brackets don't need a comma while left-facing
 "_nickName": ""
 ```
 *String*\
-Character name. Softer on restrictions for capitalisation and usable characters, but still limited to 18 characters.\
+Character name. Softer on restrictions for capitalisation and usable characters, but still limited to 18 characters.
 </details>
 
 #
@@ -66,7 +68,7 @@ Character name. Softer on restrictions for capitalisation and usable characters,
 ```
 *String*\
 Record of the last version the character was played on.\
-Used by the game for major versions to reset skills upon loading. Editing the value before loading the character can prevent this.
+Used by the game for major versions to reset skills upon loading. Editing the value before loading the character prevents it.
 </details>
 
 #
@@ -121,7 +123,7 @@ Crowns counter value, accepts ranges from 0 to 1000000 (1 million).
         "_brightness": 0.0,
         "_contrast": 0.0
     },
-        "_hairIsBodyColor": false,
+        "_hairIsBodyColor": true,
         "_miscColorProfile": {
         "_hue": 0.0,
         "_saturation": 0.0,
@@ -137,7 +139,7 @@ Crowns counter value, accepts ranges from 0 to 1000000 (1 million).
 }
 ```
 *Nested Object; Boolean, String, Integer, Float, Object*\
-This object stores all of your character design properties, it is pretty big but most of them are the same in concept.
+Stores all the character design properties. It is pretty big but most of them are the same in concept.
 - `"_setRaceTag":` Character race, accepts: "Imp", "Poon", "Kubold", "Byrdle", "Chang".
 - `"_setEye", "_setMouth", "_setHairStyle", "_setEar":, "_setTail", "_setMisc", "_setTexture":`\
 Character body parts. Values vary across races.
@@ -239,8 +241,8 @@ Character colour values for hair, misc, and body. Varies slightly across races,
     ]
 }
 ```
-*Nested Object; Array, String, Integer, Array, Object*\
-This object stores your character stats. Quests and inventory are stored elsewhere.
+*Nested Object; String, Integer, Array, Object*\
+Stores the character stats. [Skills](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_skillsprofile), [Quests](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_questprogressprofile) and [inventory](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_inventoryprofile--_helditemstorage) are stored elsewhere.
 - `"_currentLevel":` Character level, currently accepts values 1-32.
 - `_classID":` Character class, accepts: "Fighter", "Bandit", "Mystic".
 - `"_classTier":` Character subclass, accepts values 0-2.
@@ -248,16 +250,16 @@ This object stores your character stats. Quests and inventory are stored elsewhe
   - Fighter: 1 is Berserker. 2 is Paladin.
   - Bandit: 1 is Rogue. 2 is Engineer.
   - Mystic: 1 is Magus. 2 is Bishop.
-- `"_currentExp":` Character experience, the value stops going up after max level but overflow from the levelup remains.
+- `"_currentExp":` Character experience, the value stops going up after max level but overflow from levelups remain.
 - `"_skillPoints":` Unspent skill points, tied to character level.
 - `"_attributePoints":` Unspent attribute points, tied to character level.
 - `"_attributes":`
-  - `"_attributeName":` Name of the attribute.
+  - `"_attributeName":` Attribute display name.
   - `"_attributeID":` Attribute identifier.
-  - `"_attributeValue":` Amount of points allocated.
+  - `"_attributeValue":` Allocated points amount.
 - `"_professions":`
-  - `"ProfessionID":` 0 and 1 are Fishing and Mining respectively, the rest are currently unused.
-  - `"_professionXP":` Profession experience, the value stops going up after max level but overflow from the levelup remains.
+  - `"ProfessionID":` 0-1 are Fishing and Mining respectively, the rest are currently unused.
+  - `"_professionXP":` Profession experience, the value stops going up after max level but overflow from levelups remain.
   - `"_professionLvl":` Profession level, accepts values 1-10.
 </details>
 
@@ -298,20 +300,20 @@ This object stores your character stats. Quests and inventory are stored elsewhe
             "_isLearned": false
         }
     ]
-},
+}
 ```
 *Nested Object; Boolean, String, Array, Object*\
-Everything related to skills is stored here.
+Stores all the character skills.
 - `_setSkillsProfile"`:
-  - `"_skillName":` The skill *identifier* and display name. What you see in-game is the ID used here.
+  - `"_skillName":` Skill *identifier* and display name. What's seen in-game is the ID.
   - `"_skillLibraryIndex":` Sorting index for how skills are displayed in the skillbook.
-  - `"_skillUnlocked":` Check for locked skills.
+  - `"_skillUnlocked":` Check for un/locked skills.
 - `"_setSkillPresetProfile":`
   - `"_skillPresetIndex":` Skills in action bar #1.
   - `"_altSkillPresetIndex":` Skills in action bar #2.
 - `"_bonusSkillProfile":`
   - `"_bonusSkillTag":` Skill ID.
-  - `"_isLearned":` Check for learned skills.
+  - `"_isLearned":` Check for un/learned skills.
 </details>
 
 #
@@ -319,25 +321,26 @@ Everything related to skills is stored here.
 <details><summary><b>(CLICK ME)</b></summary>
 
 ```json
-"_questProgressProfile": {
-    "_questProgressStructs": [
-        {
-            "_questTag": "",
-            "_itemProgressValues": [],
-            "_creepKillProgressValues": [],
-            "_triggerProgressValues": [],
-            "_questComplete": false,
-            "_hideQuestTrack": false
-        }
-    "_finishedQuests": []
+{
+    "_questProgressProfile": {
+        "_questProgressStructs": [
+            {
+                "_questTag": "",
+                "_itemProgressValues": [],
+                "_creepKillProgressValues": [],
+                "_triggerProgressValues": [],
+                "_questComplete": false,
+                "_hideQuestTrack": false
+            }
+        ]
+        "_finishedQuests": [],
+    }
 }
 ```
 *Nested Array; Boolean, String, Integer, Array, Object*\
 Quest progress and completed quests are stored here.
 - `"_questTag":` The quest *identifier* and display name. What you see in-game is the ID used here.
-- `"_itemProgressValues":`\
-`"_creepKillProgressValues":`\
-`"_triggerProgressValues":`\
+- `"_itemProgressValues", "_creepKillProgressValues", "_triggerProgressValues":`\
 Required items, enemy kills, and sigil triggers progress counters, they're sorted as visible in-game.
 - `"_questComplete":` Quest completion check, it can be turned on regardless of progress.
 - `"_hideQuestTrack":` Visibility toggle for quests. Currently they are per quest than per slot.
@@ -434,9 +437,9 @@ As of 12026.a3, there are 66 quests:
     }
 ]
 ```
-*Nested Array; Object, String, Integer, Boolean, Object*\
+*Nested Array; String, Integer, Boolean, Object*\
 This is the first thing that applies to both `atl_characterProfile_X` and `atl_itemBank`, so I'll explain it carefully.
-- `"_itemName":` The item *identifier* and display name. What you see in-game is the ID used here.
+- `"_itemName":` Item *identifier* and display name. What's seen in-game is the ID.
 - `"_quantity":` Item stack amount.
 - `"_maxQuantity":` Item stack limit, this value cannot be edited and the game will auto-correct it. 
   - All equipment have a maximum of 1.
@@ -453,7 +456,7 @@ While the inventory sorts left to right, the files sort from top (oldest) to bot
   - 5: Lively (weapons won't give the presented stats).
   - 6: Manafont (weapons won't give the presented stats).
   - 7: Energetic.
-    - It is possible to enchant Exotics to Legendary inside of `_heldItemStorage`, but `_inventoryProfile` will remove it and they won't give stats anyway.
+    - It's possible to enchant Exotics to Legendary inside `_heldItemStorage` but `_inventoryProfile` will remove it. They don't give stats.
 - `"_damageTypeOverride":` Determines what scaling the weapon uses, only works on weapons.
 - `"_useDamageTypeOverride":` Must be set to true for the previous property to have effect.
   - 0: Default scaling.
