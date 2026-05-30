@@ -447,7 +447,8 @@ This is the first thing that applies to both `atl_characterProfile_X` and `atl_i
   - Most trade items are 99 except: Angela's Tear, Soul Pearl, Experience Bond, Bronze Arrows. 
 - `"_slotNumber":` Item positions in the inventory, accepts values 0-23/47. It's always 0 if "_isEquipped" is true.\
 While the inventory sorts left to right, the files sort from top (oldest) to bottom (newest).
-- `"_modifierID":` Item enchantment modifier, only works on equipment.
+- `"_modifierID":` Item enchantment modifier, only works on equipment.\
+Exotics can be enchanted to Legendary inside `_heldItemStorage` but `_inventoryProfile` will remove it, still no bonuses.
   - 0: No enchantment.
   - 1: Guardian.
   - 2: Killer.
@@ -456,8 +457,6 @@ While the inventory sorts left to right, the files sort from top (oldest) to bot
   - 5: Lively (weapons won't give the presented stats).
   - 6: Manafont (weapons won't give the presented stats).
   - 7: Energetic.
-
-It's possible to enchant Exotics to Legendary inside `_heldItemStorage` but `_inventoryProfile` will remove it. They don't give stats.
 - `"_damageTypeOverride":` Determines what scaling the weapon uses, only works on weapons.
 - `"_useDamageTypeOverride":` Must be set to true for the previous property to have effect.
   - 0: Default scaling.
