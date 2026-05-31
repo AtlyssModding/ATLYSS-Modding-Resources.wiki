@@ -1,6 +1,6 @@
 ATLYSS is an offline game with online support through Steam, so save data is locally stored on your computer and also through Steam Cloud which is supported as well. Unfortunately due to mediocre programming and also early access nature of the game, it is very easy for players to accidentally lose progress or get their characters messed up. This guide will try to show you how to backup your saves, how to repair them if possible, and also how to take advantage of the system for your own benefits.
 
-This page has three points of interest!
+This page has four points of interest!
 - [**Backuping Saves**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#backuping-saves)
 - [**Save Triggers**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#save-triggers)
 - [**File Editing**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#file-editing)
@@ -48,7 +48,8 @@ Before starting read [**Backuping Saves**](https://github.com/AtlyssModding/ATLY
 The game only loads character save files after entering the main menu or when a character is deleted. This means file editing while playing as the character doesn't work and will be reverted by "Save & Quit", if you don't want to reopen the game you need to load a different character first to go back to the main menu from, or create then delete a character to refresh all saves. Spike's storage reads from the bank files and will reload on UI refreshes thanks to its save triggers.
 
 It is advised you get a text program like [**Notepad++**](https://notepad-plus-plus.org/downloads/) and use [**JSONLint**](https://jsonlint.com/).\
-To edit save data in ATLYSS we'll need to understand JSON terminology and how to use it, it's a human-readable "data interchange format" and is pretty simple once you begin to understand it!
+To edit save data in ATLYSS we'll need to understand JSON terminology and how to use it.\
+JSON is a simple human-readable "data interchange format" that is easy to understand with time.
 - Symbols: Braces (`{}`). Brackets (`[]`). Quotations (`""`). Comma (`,`).
 - JSON starts and ends with either braces or brackets. Properties are written as `"name": value`.
 - JSON is case-sensitive but mostly format insensitive as long as you follow the structure rules.
@@ -63,34 +64,11 @@ Rule of thumb: Right-facing braces/brackets don't need a comma while left-facing
   - `Array`: Bracket containers used for storing lists of values.
   - `Object`: Brace containers used for storing properties and values together.
     - Arrays and Objects can nest other Arrays and Objects.
-
-Here is a quick list of bugs and behaviours that can occur from faulty save data, this can apply to improper file editing, vanilla bugs, and modded issues. Generally it is the game's job to gracefully fail or repair itself by correcting values.
-
-Invalid JSON will cause save files to be corrupted and deleted by the game, if there's _bak files those will be used instead.
-<details><summary><b>Bugs & Behaviours</b></summary>
-
-- `"_nickName"` is technically limitedless in the character selector but will fallback to default names regardless.
-- `"_currency"` is affected by the 32-bit integer limit.\
-Values higher than 1 million up to 2,147,483,647 are capped and can go to -2,147,483,648.\
-The character goes into debt, unable to use money-related and needs to go back into positive.
-- `"_appearanceProfile"`\
-Invalid races make the character model disappear and softlock when loading.\
-Integer values will fallback to value #0 without correction.\
-Float values cap out to their max values and correct to such.\
-Invalid dyes break the inventory GUI: Showing the crown counter as 9999 and blobbing all inventory tabs into one.
-- `"_statsProfile"`\
-Levels cap to the current max. Setting character levels to be lower strips them of their equipment, vanity, level-locked skills, and relativise attributes. But they keep their classes and all available learned skills, though they can't be casted and will be "Interrupted".\
-Invalid classes make the "Lv-XX Race Class" info disappear and display a Novice icon on the character selector. Loading them will correct their class to Novice.
-
-Invalid items in `"_quickItemSlotProfile"` get cleared out.
-Invalid strings in `"_dialogIntroProfile"` and `"_waypointAttunementProfile"` are harmless and won't get cleared.
-</details>
-
 #
 ## Save Data Properties
 - [**"_nickname"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_nickname)
 - [**"_version"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_version)
-- [**"_curreency"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_currency)
+- [**"_currency"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_currency)
 - [**"_appearanceProfile"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_appearanceprofile)
 - [**"_statsProfile"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_statsprofile)
 - [**"_skillsprofile"**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/How-to-backup-saves-&-file-editing#_skillsprofile)
@@ -110,7 +88,8 @@ Invalid strings in `"_dialogIntroProfile"` and `"_waypointAttunementProfile"` ar
 "_nickName": ""
 ```
 *String*\
-Character name. Softer on restrictions for capitalisation and usable characters, but still limited to 18 characters.
+Character name. Limited to 18 characters and will reset to a default name if surpassed.\
+File editing the nickname has less restrictions on capitalisation and legal characters.
 </details>
 
 #
@@ -121,8 +100,8 @@ Character name. Softer on restrictions for capitalisation and usable characters,
 "_version": ""
 ```
 *String*\
-Record of the last version the character was played on.\
-Used to tell the game when to reset character skills upon loading them. Editing the value before doing so can prevent it.
+Character record of the last played version.\
+Used to reset skills when loading if the values mismatch. Editing them beforehand prevents it.
 </details>
 
 #
@@ -133,7 +112,8 @@ Used to tell the game when to reset character skills upon loading them. Editing 
 "_currency": 0
 ```
 *Integer*\
-Crowns counter value, accepts values 0-1000000 (1 million) including negative.
+Crowns counter value, accepts values 0-1000000 (1 million) including negative.\
+Behaves like a 32-bit integer limit would, with "debt" being possible and functional.
 </details>
 
 #
