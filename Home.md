@@ -10,3 +10,4 @@ Goal of this wiki will be to provide modding resources for ATLYSS for both users
 - [Troubleshooting Standard](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/Troubleshooting-Standard)
 - [Links](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/Links)
 - [ATLYSS Library Resources](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/ATLYSS-Library-Resources)
+- [Profiling Mods](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/wiki/Profiling-mods)
