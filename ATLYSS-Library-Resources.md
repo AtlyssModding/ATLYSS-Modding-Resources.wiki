@@ -15,4 +15,4 @@
 - [**CustomQuests**](https://thunderstore.io/c/atlyss/p/Yavamar/CustomQuests/)
 - [**Atlyss Emote Wheel**](https://thunderstore.io/c/atlyss/p/SnivyXXY/Atlyss_Emote_Wheel/)
 - [**MapLoader**](https://thunderstore.io/c/atlyss/p/FireNoobsta/MapLoader/)
-- [**Prop_Placer**](https://thunderstore.io/c/atlyss/p/FireNoobsta/Prop_Placer/)
+- [**Prop Placer**](https://thunderstore.io/c/atlyss/p/FireNoobsta/Prop_Placer/)
