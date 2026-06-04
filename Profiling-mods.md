@@ -49,4 +49,4 @@ private static readonly ProfilerMarker _executeUpdate = new ProfilerMarker("ModA
 - Recompile and install the mod, then launch the game and attach the profiler.
 
 All available development runner counters as provided by `ProfilerRecorderHandle.GetAvailable()`.\
-[**debug_mode_counters_available.txt**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/blob/main/Wiki%20Dump/Profiler/debug_mode_counters_available.txt)
+[**debug_mode_counters_available.txt**](../Wiki%20Dump/Profiler/debug_mode_counters_available.txt)
