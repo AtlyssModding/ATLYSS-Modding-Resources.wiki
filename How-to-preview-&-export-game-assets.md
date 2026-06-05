@@ -2,14 +2,17 @@ This is a 2-in-1 guide for exporting Unity games, both methods achieve the same 
 - [**AssetStudio**](../wiki/How-to-preview-&-export-game-assets#AssetStudio) - [**Download**](https://github.com/aelurum/AssetStudio/releases/latest) (`AssetStudioModGUI-Net9_win64.zip`)
 - [**AssetRipper**](../wiki/How-to-preview-&-export-game-assets#AssetRipper) - [**Download**](https://github.com/AssetRipper/AssetRipper/releases/latest) (`AssetRipper_win_x64.zip`)
 
-Scroll down to the Assets section and download the version suited for your machine, for Windows download the ones above. Inside the zips is the programs, extract them anywhere then find `AssetStudioModGUI.exe` and `AssetRipper.GUI.Free.exe` respectively.\
+Scroll down to the Assets section and download the version suited for your machine, for Windows download the ones above. Inside the zips is the programs, extract them then find `AssetStudioModGUI.exe` and `AssetRipper.GUI.Free.exe` respectively.\
 ![Extraction](../raw/main/Wiki%20Dump/Exporting/01.png)
 # AssetStudio
-Running `AssetStudioModGUI.exe` opens a CMD window tied to the application. In the top left is dropdown menus, we'll use **File**, **Export**, **Filter Type** and later **Options**. (Tips: `Debug -> Show console logger` to hide the console. In the top right `Color Theme -> Dark Mode` to turn on dark mode.)
+Running `AssetStudioModGUI.exe` opens a CMD window tied to the application. In the top left is dropdown menus, we'll use **File**, **Export**, **Filter Type** and later **Options**. Quick configuration tips below:
+- `Debug -> Show console logger` to hide the console.
+- In the top right `Color Theme -> Dark Mode` to turn on dark mode.
 
-Click `"File -> Open Folder` then select `ATLYSS_Data` and click `Select Folder` in the bottom right. The directory is probably `C:\Program Files (x86)\Steam\steamapps\common\ATLYSS` which you can paste into folder path at the top to get there.\
+Click `"File -> Open Folder` then select `ATLYSS_Data` and click `Select Folder` in the bottom right. The directory is probably `C:\Program Files (x86)\Steam\steamapps\common\ATLYSS` which you can paste into the folder path at the top to get there.\
 ![File > Load Folder](../raw/main/Wiki%20Dump/Exporting/03.png)\
-![Select Folder on ATLYSS_Data](../raw/main/Wiki%20Dump/Exporting/02.png)\
+![Select Folder on ATLYSS_Data](../raw/main/Wiki%20Dump/Exporting/02.png)
+
 When it is done processing the assets there'll be objects in `Scene Hierarchy`. Don't worry about that and click on `Asset List` instead to see the big list of game assets!\
 ![Asset List tab](../raw/main/Wiki%20Dump/Exporting/04.png)\
 Admittedly it's a bit overwhelming. Although you are able to preview Texture 2D and Mesh objects here.
@@ -18,10 +21,12 @@ Using the `Filter Type` menu you can specify what asset types to display, for ex
 
 Generally the textures/meshes are in `_graphic` and audio is in `_sound`, currently advised to use AssetRipper to extract AudioClips as they'll be converted to WAV instead of OGG. Check out [**Vanilla Textures**](https://github.com/AtlyssModding/ATLYSS-Modding-Resources/tree/main/Vanilla%20Textures) and [**Clip Documentation**](https://github.com/kittycatto1/ZeinaKC-ModAudio-Route-Files/tree/Dominant/Clip%20Documentation)!
 
-You can click on any of the Texture2D and Mesh objects to preview them in the right. At the bottom is controls for RGBA control and moving the 3D models!\
-![Previewing a Texture2D](../raw/main/Wiki%20Dump/Exporting/05.png) ![Previewing a Mesh](../raw/main/Wiki%20Dump/Exporting/06.png)
+You can click on any of the Texture2D and Mesh objects to preview them in the right.\
+At the bottom is controls for RGBA control and moving the 3D models!\
+![Previewing a Texture2D](../raw/main/Wiki%20Dump/Exporting/05.png)\
+![Previewing a Mesh](../raw/main/Wiki%20Dump/Exporting/06.png)
 
-Before we begin exporting we need to check `Options -> Export Options` to change `Group exported assets by` to `Container Path`.\
+Before exporting we need to check `Options -> Export Options` to change `Group exported assets by` to `Container Path`.\
 ![Export Options](../raw/main/Wiki%20Dump/Exporting/07.png)
 
 Now you can either right click on files you want to export (holding control or shift to select multiple files works) or use the `Export` dropdown options. After you do choose a  output folder and click select folder, it'll automatically open when complete.
@@ -32,7 +37,7 @@ In the top left is some dropdown menus but we'll only be using **File** and **Ex
 ![AssetRipper Console](../raw/main/Wiki%20Dump/Exporting/10.png)\
 ![AssetRipper Browser](../raw/main/Wiki%20Dump/Exporting/11.png)
 
-Click `"File -> Open Folder` then select `ATLYSS_Data` and click `Select Folder` in the bottom right. The directory is probably `C:\Program Files (x86)\Steam\steamapps\common\ATLYSS` which you can paste into folder path at the top to get there. You can also use `Open File` to rip individual AssetBundles from mods like custom maps if you get to that point.\
+Click `"File -> Open Folder` then select `ATLYSS_Data` and click `Select Folder` in the bottom right. The directory is probably `C:\Program Files (x86)\Steam\steamapps\common\ATLYSS` which you can paste into the folder path at the top to get there. You can also use `Open File` to rip individual AssetBundles from mods like custom maps if you get to that point.\
 ![Select Folder on ATLYSS_Data](../raw/main/Wiki%20Dump/Exporting/02.png)
 
 The console will begin processing the assets and refresh the tab when complete, turning the button in the centre green. Click `Export -> Export All Files` then select a output folder path and use `Export Primary Content`.\
