@@ -3,6 +3,7 @@
 - [How to install mods manually](../wiki/How-to-install-mods-manually)
 ### How to
 - [...backup saves & file editing](../wiki/How-to-backup-saves-&-file-editing)
+- [...export & preview game assets](../wiki/How-to-preview-&-export-game-assets)
 - [...optimise 2D Assets](../wiki/How-to-optimise-2D-Assets)
 - [...optimise Audio](../wiki/How-to-optimise-audio)
 ### Misc
