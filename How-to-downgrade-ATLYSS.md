@@ -11,7 +11,7 @@ We need to access the hidden Steam Console to download these. There's temporary 
 4. Reopen, there should be a fifth tab named "Console" now.
 
 ![Console](../raw/main/Wiki%20Dump/Downgrading/01.png)\
-Here we can run numerous commands but the one we're using is **download_depot**: `download_depot [AppID] [DepotID] [ManifestID]`.
+There is numerous commands but the one we're using is **download_depot**: `download_depot [AppID] [DepotID] [ManifestID]`.
 - **AppID** is the application identifier found in the page URL: `https://store.steampowered.com/app/**2768430**/ATLYSS/`.
 - **DepotID** is the build identifier. Using SteamDB it's `2768431`.
 - **ManifestID** is a sub-identifier of game builds. There's a complete list of them at the bottom.
@@ -22,8 +22,14 @@ For example here's what downloading the Steam release version (1.0.0B) looks lik
 Downloading depot 2768431 (235 files, 122 MB) ... 
 Depot download complete : "C:\Program Files (x86)\Steam\steamapps\content\app_2768430\depot_2768431" (manifest 5349073531212103530) 
 ```
-There isn't any progress bars so wait until it's completed then go to the folder path and move it somewhere else, since downloading another depot overwrites the previous one.  You don't need Steam to launch the game unless you want multiplayer (No-DRM): Click on "Games" in the top left -> "Add a Non-Steam Game to My Library" -> "Browse..." -> Find the folder and select `ATLYSS.exe`. Congrats, Steam's P2P Networking should now work and you can join multiplayer on that version!
+There isn't any progress bars so wait until it's completed then go to the folder path and move it somewhere else, since downloading another depot overwrites the previous one.
 
+You won't need Steam to launch the game unless you want multiplayer (No-DRM):
+1. Click on "Games" in the top left
+2. "Add a Non-Steam Game to My Library"
+3. "Browse..." then find the folder and select `ATLYSS.exe`.
+
+Congrats, Steam's P2P Networking should now work and you can join multiplayer on that version!\
 ![Non-Steam Game](../raw/main/Wiki%20Dump/Downgrading/02.png)\
 <sup>Screenshot was edited for privacy reasons.</sup>
 # Steam Depots
