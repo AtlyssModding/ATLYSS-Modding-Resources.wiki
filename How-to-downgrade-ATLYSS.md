@@ -1,6 +1,6 @@
 This is for downgrading [ATLYSS from Steam](https://store.steampowered.com/app/2768430/ATLYSS/) requiring you own the game, although it lacks Digital Rights Management (DRM). There's currently no public archives of the Alpha and Poon Quest builds as of writing if that is what you're looking for.
 
-The information was gathered through [SteamDB](https://steamdb.info/app/2768430/) -> [Depots](https://steamdb.info/app/2768430/depots/) -> [2768431](https://steamdb.info/depot/2768431/) -> [Manifests](https://steamdb.info/depot/2768431/manifests/). But you can skip this because you need to login with an unlocked Steam account (spent $5) to see the full list of ManaifestIDs, which Mellodonix generously provided. Special thanks to Mello for the IDs and Saito for the method!
+The information was gathered through [SteamDB](https://steamdb.info/app/2768430/) -> [Depots](https://steamdb.info/app/2768430/depots/) -> [2768431](https://steamdb.info/depot/2768431/) -> [Manifests](https://steamdb.info/depot/2768431/manifests/). But you can skip this because you need to login with an unlocked Steam account (spent $5) to see the full list of ManifestIDs, which Mellodonix generously provided. Special thanks to Mello for the IDs and Saito for the method!
 # Steam Console
 We need to access the hidden Steam Console to download these. There's temporary & permanent methods:
 - **Temporary:** Paste `steam://open/console` into Windows Run (Win + R) or browser address bar then press enter.
