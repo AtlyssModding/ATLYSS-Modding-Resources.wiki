@@ -8,6 +8,7 @@ Includes both guides and redirections to other resources.
 - [...export & preview game assets](../wiki/How-to-preview-&-export-game-assets)
 - [...optimise 2D assets](../wiki/How-to-optimise-2D-Assets)
 - [...optimise audio](../wiki/How-to-optimise-audio)
+- [...downgrade ATLYSS](../wiki/How-to-downgrade-ATLYSS)
 ## Misc (WIP)
 - [Troubleshooting Standard](../wiki/Troubleshooting-Standard)
 - [Links](../wiki/Links)
