@@ -6,6 +6,7 @@
 - [...export & preview game assets](../wiki/How-to-preview-&-export-game-assets)
 - [...optimise 2D Assets](../wiki/How-to-optimise-2D-Assets)
 - [...optimise Audio](../wiki/How-to-optimise-audio)
+- [...downgrade ATLYSS](../wiki/How-to-downgrade-ATLYSS)
 ### Misc
 - [**Troubleshooting Standard**](../wiki/Troubleshooting-Standard)
 - [Links](../wiki/Links)
