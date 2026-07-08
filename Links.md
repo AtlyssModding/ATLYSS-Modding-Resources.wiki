@@ -3,7 +3,7 @@
   - [**Upload package**](https://thunderstore.io/c/atlyss/create/)
 - [**Manifest Validator**](https://thunderstore.io/tools/manifest-v1-validator/)
 - [**Markdown Preview**](https://thunderstore.io/tools/markdown-preview/)
-- [**Thunderstore Github page**](https://github.com/thunderstore-io/Thunderstore)
+- [**Thunderstore Github**](https://github.com/thunderstore-io)
 - [**Thunderstore Wiki**](https://wiki.thunderstore.io/)
   - [Creating a package](https://wiki.thunderstore.io/mods/creating-a-package)
   - [Packaging your mods](https://wiki.thunderstore.io/mods/packaging-your-mods)
@@ -26,35 +26,26 @@
   - [Shy RP](https://discord.gg/shyrp) (18+): `Text Channels` > `#modding`
   - [After Dark Hotel](https://discord.gg/vRaDFHbCUW) (18+): `Technical` > `#atlyss-mods`
 - [Atlyss: Map Devs](https://discord.gg/PCryMfmJGw)
+- [ATLYSS Community Wiki](https://discord.gg/yrE4hWM43z)
 - [KisSoft Underground](https://discord.gg/QgCSxVpQ97) (Game development and news, no chats)
 #
 ## Modded ATLYSS
 - [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan.
 - [**ATLYSS Template**](https://github.com/Nestorboy/ATLYSS-Template) by Nestorboy.
 - [**Modded ATLYSS Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) by ZeinaKC.
-- [ContentPacks Spreadsheets](https://github.com/AtlyssModding/ContentPacks-Spreadsheets) by ZeinaKC.
+- [**Scriptables Dump**](https://github.com/Catman-232/Homebrewery/tree/main/Scriptable) by Catman.
 - [AtlyssTools Google Drive](https://drive.google.com/drive/folders/1sNhPXUSaN4dt9B7GJxHZUVMRM4PldShu) by WawaTofu.
-- **Programmer Library documentation**
-  - [EasySettings/Examples](https://github.com/Nestorboy/ATLYSS-EasySettings/wiki/Examples)
-  - [CodeTalker/Docs](https://github.com/Soggy-Pancake/CodeTalker/tree/main/Docs)
-  - [Multitool/_Thunderstore/README.md](https://github.com/Marioalexsan/AtlyssMods/blob/main/Multitool/_Thunderstore/README.md)
-- **Creator Library documentation**
-  - [Homebrewery User Manual](https://github.com/Catman-232/Homebrewery/wiki/Homebrewery-User-Manual)
-  - [ModAudio/TestPacks](https://github.com/Marioalexsan/AtlyssModAudio/tree/master/ModAudio/TestPacks)
-    - [ZeinaKC ModAudio Route Files/Resources](https://github.com/kittycatto1/ZeinaKC-ModAudio-Route-Files/tree/Dominant/Resources)
-  - [CustomQuests/ParsedQuest.cs](https://github.com/Yavamar/CustomQuests/blob/master/ParsedQuest.cs)
-    - [QuestBuilder](https://yavamar.github.io/QuestBuilder.html)
-  - [Atlyss Custom Emotes](https://github.com/WolfKann/Atlyss-Custom-Emotes/wiki) by WolfKann.
-  - [Atlyss Modding Map Making](https://github.com/WolfKann/Atlyss-Modding-Map-Making) by WolfKann.
+- [ContentPacks Spreadsheets](https://github.com/AtlyssModding/ContentPacks-Spreadsheets) by ZeinaKC.
 #
 ## Vanilla ATLYSS
 - [**ATLYSS on Steam**](https://store.steampowered.com/app/2768430/ATLYSS/)
-  - [Steam Forums](https://steamcommunity.com/app/2768430/discussions/)
-  - [Bug Reporting](https://steamcommunity.com/app/2768430/discussions/3/)
+  - [Steam Forums](https://steamcommunity.com/app/2768430/discussions/)\
+    [Bug Reporting](https://steamcommunity.com/app/2768430/discussions/3/)
     - [**Kiseff Posts**](https://steamcommunity.com/sharedfiles/filedetails/?id=3717409755) by Lesserred.
 - [**ATLYSS Wiki.GG**](https://atlyss.wiki.gg/) any other websites like `atlyss.org` are unofficial or fake AI-generated scraping websites. ⚠️
   - [Items](https://atlyss.wiki.gg/wiki/Items)\
     [Quests](https://atlyss.wiki.gg/wiki/Quests)\
     [Music](https://atlyss.wiki.gg/wiki/Music)\
     [Ambience](https://atlyss.wiki.gg/wiki/Ambience)
-- [**ATLYSS Skill Changes**](https://docs.google.com/spreadsheets/d/1fMsHTajsD_v75AY5Bw2ERSvOAltjK9YHUmGRT14DKTg/edit?usp=sharing) by Saito.
+- [Mellodonix YouTube](https://www.youtube.com/channel/UCW1qQXqYp3aKW5S5y6nyGdg) news & guides.
+- [ATLYSS Skill Changes](https://docs.google.com/spreadsheets/d/1fMsHTajsD_v75AY5Bw2ERSvOAltjK9YHUmGRT14DKTg/edit?usp=sharing) by Saito.
