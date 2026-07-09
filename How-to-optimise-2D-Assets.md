@@ -1,17 +1,16 @@
-We're going to be using [**GIMP**](https://www.gimp.org/downloads/) for optimising 2D assets like textures and icons, such as `icon.png` for Thunderstore packages. But the most important aspect (resolution) can be done in most image editing programs. I'll be using a 7.1MB 4096X4096 PNG to showcase results.
+We're going to be using [**GIMP**](https://www.gimp.org/downloads/) for optimising 2D assets like textures and icons, such as `icon.png` for Thunderstore packages. But the most important aspect (resolution) can be done in most image editing programs.\
+I'll be using a 7.1MB 4096X4096 PNG to showcase results.
 
-High-resolution textures or icons will obviously increase file size and take more disk storage, while also increasing memory (RAM) usage. But past a certain point the bottleneck can become more about file/folder counts than file size, try to optimise both with this guide and through removing unnecessary either files or alts.
+High-resolution textures or icons will obviously increase file size and take more disk storage, while also increasing memory (RAM) usage. But past a certain point the bottleneck can become more about file/folder counts than file size, try to optimise both with this guide and through removing either unnecessary files or alts.
 #
 ## Resizing
 Most image programs should have a rescaling option but I'll explain it for GIMP, main thing to note is Bilinear VS Nearest Neighbour as scaling techniques. Basically use Bilinear for most things (blurry) and Nearest Neighbour for pixel art. ATLYSS calls them "Smooth" and "Crunch" respectively but wew're dealing with the image itself.
-1  Drop the image(s) you want to optimise into GIMP.
+1. Drop the image(s) you want to optimise into GIMP.
 2. In the top left hover over "Image" then click "Scale Image",, choose the resolution you want.
 3. Use "Linear" for Bilinear and "None" for Nearest Neighbour. I'll scale mine with linear to 256X256.
 
 Complete! My image is obviously smaller and lower quality but still looks decent. 7.1MB -> 95.3KB (-98.7%).\
-Ideally you should be using 32X32 for sprites, 64X64-128X128 for textures to fit the game's art style, anad you'll need 256X256 for thunderstore packages. Going past that makes textures cleaner but not matach the environment, at most you should go for 256X256-516X516. 4-Digital are unjustifiable and should be rescaled.
-
-Item icons are automatically rescaled to 32X32 the UI, but in the 3D landscape they'll retain their resolution. Unless you intend to do something cool with this, you should keep them 32X32!\
+Ideally you should be using 32X32 for sprites, 64X64-128X128 for textures to fit the game's art style, anad you'll need 256X256 for thunderstore packages. Going past that makes textures cleaner but not matach the environment, at most you should go for 256X256-516X516. 4-Digital are unjustifiable and should be rescaled.\
 ![Rescaling](../raw/main/Wiki%20Dump/Opt_2D/01.png)
 #
 ## Removing Unnecessary Data
