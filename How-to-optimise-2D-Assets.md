@@ -28,7 +28,7 @@ These can be found in the **Image** & **Layer** dropdown lists. They're extras y
 - `Precision` should never be anything more than "8 bit integer".
 - `Mode` by changing from RGB to Indexed GIMP will generate an optimal palette with 2-256 colours.
   - Note: This can still optimise low-palette images but may affect quality by reducing colours on higher palette ones!
-- `Transparency -> Remove Alpha Channel` for when the image doesn't / shouldn't feature any transluceny or transparent areas.
+- `Transparency -> Remove Alpha Channel` for when the image doesn't / shouldn't feature any transluceny.
 
 ![Dropdowns](../raw/main/Wiki%20Dump/Opt_2D/03.png)\
 ![Options](../raw/main/Wiki%20Dump/Opt_2D/04.png)
