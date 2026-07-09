@@ -42,7 +42,7 @@ What the FFmpeg command is actually doing:
 - Encoding the file as Vorbis OGG at 96Kbps VBR. You could also use Opus GG ("libopus") but don't think that would make much difference on the file size ultimately.
 #
 ## Axiom
-[**Axiom**](https://axiomui.github.io/) is an FFmpeg GUI for Windows. It may take a little more effort to set up and use than the batch scripts but provides much fancier tools for advanced users. Also suggest [Audacity](https://www.audacityteam.org/download/) for audio editing and [MP3Tag](https://www.mp3tag.de/en/download.html) as a dedicated metadata-stripping tool.
+[**Axiom**](https://axiomui.github.io/) is an FFmpeg GUI for Windows. It may take a little more effort to set up and use than the batch scripts but provides much fancier tools for advanced users. Also suggest [Audacity](https://www.audacityteam.org/download/) for audio editing and [MP3Tag](https://www.mp3tag.de/en/download.html) as a metadata-stripping tool.
 
 Download [**Axiom from Github**](https://github.com/MattMcManis/Axiom/releases/latest) optionally with FFmpeg pre-installed, and extract it then run `axiom.exe` (or make a shortcut). The User Guide explains the application in great detail!\
 ![Axiom](../raw/main/Wiki%20Dump/Opt_Audio/02.png)
