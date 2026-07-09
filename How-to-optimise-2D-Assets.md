@@ -6,7 +6,7 @@ High-resolution textures or icons will obviously increase file size and take mor
 ## Resizing
 Most image programs should have a rescaling option but I'll explain it for GIMP, main thing to note is Bilinear VS Nearest Neighbour as scaling techniques. Basically use Bilinear for most things (blurry) and Nearest Neighbour for pixel art. ATLYSS calls them "Smooth" and "Crunch" respectively but wew're dealing with the image itself.
 1. Drop the image(s) you want to optimise into GIMP.
-2. In the top left hover over "Image" then click "Scale Image",, choose the resolution you want.
+2. In the top left hover over "Image" then click "Scale Image", choose the resolution you want.
 3. Use "Linear" for Bilinear and "None" for Nearest Neighbour. I'll scale mine with linear to 256X256.
 
 Complete! My image is obviously smaller and lower quality but still looks decent. 7.1MB -> 95.3KB (-98.7%).\
@@ -25,11 +25,10 @@ Note: "Overwrite" (above "Export as...") reuses the settings you have set.\
 #
 ## More Image Data
 These can be found in the **Image** & **Layer** dropdown lists. They're extras you can mess with for further optimisation.
-
 - `Image -> Precision` should never be anything more than "8 bit integer".
 - `Image -> Mode` by changing from RGB to Indexed GIMP will generate an optimal palette with 2-256 colours.
-  - Note: This can still optimise low-palette images but may affect image quality by reducing colours on high-palette ones!
-- `Layer -> Transparency -> Remove Alpha Channel` for when the image doesn't (or shouldn't) feature any translucency or transparent areas
+  - Note: This can still optimise low-palette images but may affect quality by reducing colours on higher palette ones!
+- `Layer -> Transparency -> Remove Alpha Channel` for when the image doesn't / shouldn't feature any transluceny or transparent areas.
 
 ![Dropdowns](../raw/main/Wiki%20Dump/Opt_2D/03.png)\
 ![Options](../raw/main/Wiki%20Dump/Opt_2D/04.png)
