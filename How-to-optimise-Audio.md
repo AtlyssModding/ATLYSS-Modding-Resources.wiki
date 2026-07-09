@@ -1,5 +1,5 @@
 Generally speaking 96kbps OGG sounds as good as 128kbps MP3. [Here's a study demonstrating this.](https://listening-test.coresv.net/results.htm)\
-Depending on the audio you may want to use Mono or Stereo (1/2 Audio Channels) to save space while maintaining quality. The majority of sound effects are played in the 3D space around the camera so Stereo doesn't matter and just wastes space, you can use the Debug Menu in [**ModAudio**](https://thunderstore.io/c/atlyss/p/Marioalexsan/ModAudio) to differentiate 2D/3D audio and make adjustments as necessary. Mono SFXs are ideal for [Homebrewery](https://thunderstore.io/c/atlyss/p/Catman232/Homebrewery/) cause it doesn't have any audio events that play from the speakers directly (like background music would).
+Depending on the audio you may want to use Mono or Stereo (1/2 Audio Channels) to save space while maintaining quality. The majority of sound effects are played in the 3D space around the camera so Stereo doesn't matter and just wastes space, you can use the Debug Menu in [**ModAudio**](https://thunderstore.io/c/atlyss/p/Marioalexsan/ModAudio) to differentiate 2D/3D audio and make adjustments as necessary. Mono SFXs are ideal for [Homebrewery](https://thunderstore.io/c/atlyss/p/Catman232/Homebrewery/) cause it doesn't have any audio events that play from the speakers directly like music does.
 
 Note we're here to optimise file size; Memory (RAM) usage from non-streamed audio is dependent only on the Sample Rate & Channnel Count, since the whole file is loaded into memory uncompressed in that case.
 
@@ -7,8 +7,7 @@ Before we start you'll want to get FFmpeg first: https://www.gyan.dev/ffmpeg/bui
 Extract the zip and put the "bin" folder somewhere permanent, since we'll be using the path to it for the Environment Variables.
 #
 ## Batch Scripts
-You'll need these batch script files. You can either paste them into a text editor and save as `.bat` or download [Batch Scripts.zip](../raw/main/Wiki%20Dump/Opt_Audio/Batch%20Scripts.zip).
-
+You'll need these batch scripts. You can either paste them into a text editor and save as `.bat` or download [Batch Scripts.zip](../raw/main/Wiki%20Dump/Opt_Audio/Batch%20Scripts.zip).
 - **Mono**
 ```bat
 @echo off
@@ -38,12 +37,12 @@ Once the setup is complete you should then be able to drag & drop audio files on
 
 What the FFmpeg command is actually doing:
 - Stripping the metadata off the file. We don't need any of that information since we're just using the audio data.
-- Mono Batch: Downmixing all audio channels into a single mono channel, so Left & Right stereo channels will be mixed together into one.
-- Stereo Batch: Downmixing channels above Left & Right into conventional 2 channel stereo, or maintaining the existing stereo channels. If the file is mono, it will convert it into stereo by duplicating the single channel to the Left & Right channels, this is probably not very good when done this way and you shouldn't likely need to be doing that anyway.
+- Mono Batch: Downmixing all audio channels into a single one, so Left & Right stereo channels will be mixed together.
+- Stereo Batch: Downmixing channels above Left & Right into conventional 2 channel stereo, or maintaining the existing stereo channels. Mono files will be converted into stereo by duplicating the single channel to the Left & Right channels, this is probably not very good when done this way and you likely shouldn't need to be doing that anyway.
 - Encoding the file as Vorbis OGG at 96Kbps VBR. You could also use Opus GG ("libopus") but don't think that would make much difference on the file size ultimately.
 #
 ## Axiom
-[**Axiom**](https://axiomui.github.io/) is an FFmpeg GUI for Windows. It may take a little more effort to set up and use than the batch scripts but provides much fancier tools for advanced users. Suggest looking into [Audacity](https://www.audacityteam.org/download/) for audio editing and [MP3Tag](https://www.mp3tag.de/en/download.html) for a dedicated metadata-stripping tool.
+[**Axiom**](https://axiomui.github.io/) is an FFmpeg GUI for Windows. It may take a little more effort to set up and use than the batch scripts but provides much fancier tools for advanced users. Also suggest [Audacity](https://www.audacityteam.org/download/) for audio editing and [MP3Tag](https://www.mp3tag.de/en/download.html) as a dedicated metadata-stripping tool.
 
 Download [**Axiom from Github**](https://github.com/MattMcManis/Axiom/releases/latest) optionally with FFmpeg pre-installed, and extract it then run `axiom.exe` (or make a shortcut). The User Guide explains the application in great detail!\
 ![Axiom](../raw/main/Wiki%20Dump/Opt_Audio/02.png)
@@ -62,4 +61,4 @@ Some bonus tips now that the guide is over.\
 \- Configure the settings and read the buttons/tabs.\
 \- Make "Input"/"Output" folders wherever your setup is to keep organised.
 
-And lastly... Always backup your files before doing any modifications to them!
+And lastly... always backup your files before doing any modifications to them!
