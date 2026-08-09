@@ -6,10 +6,10 @@ Includes both guides and redirections to other resources.
 ## How to
 - [...backup saves & file editing](../wiki/How-to-backup-saves-&-file-editing)
 - [...export & preview game assets](../wiki/How-to-preview-&-export-game-assets)
-- [...optimise 2D assets](../wiki/How-to-optimise-2D-Assets)
-- [...optimise audio](../wiki/How-to-optimise-audio)
+- [...optimise 2D Assets](../wiki/How-to-optimise-2D-Assets)
+- [...optimise Audio](../wiki/How-to-optimise-Audio)
 - [...downgrade ATLYSS](../wiki/How-to-downgrade-ATLYSS)
-## Misc (WIP)
+## Misc
 - [Troubleshooting Standard](../wiki/Troubleshooting-Standard)
 - [Links](../wiki/Links)
 - [ATLYSS Library Resources](../wiki/ATLYSS-Library-Resources)
