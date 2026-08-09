@@ -33,7 +33,6 @@
 - [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan.
 - [**ATLYSS Template**](https://github.com/Nestorboy/ATLYSS-Template) by Nestorboy.
 - [**Modded ATLYSS Bug Tracker**](https://github.com/AtlyssModding/Modded-ATLYSS-Bug-Tracker) by ZeinaKC.
-- [**Scriptables Dump**](https://github.com/Catman-232/Homebrewery/tree/main/Scriptable) by Catman.
 - [AtlyssTools Google Drive](https://drive.google.com/drive/folders/1sNhPXUSaN4dt9B7GJxHZUVMRM4PldShu) by WawaTofu.
 - [ContentPacks Spreadsheets](https://github.com/AtlyssModding/ContentPacks-Spreadsheets) by ZeinaKC.
 #
@@ -44,6 +43,8 @@
     - [**Kiseff Posts**](https://steamcommunity.com/sharedfiles/filedetails/?id=3717409755) by Lesserred.
 - [**ATLYSS Wiki.GG**](https://atlyss.wiki.gg/) any other websites like `atlyss.org` are unofficial or fake AI-generated scraping websites. ⚠️
   - [Items](https://atlyss.wiki.gg/wiki/Items)\
+    [Skills](https://atlyss.wiki.gg/wiki/Skills)\
+    [Creeps](https://atlyss.wiki.gg/wiki/Creeps)\
     [Quests](https://atlyss.wiki.gg/wiki/Quests)\
     [Music](https://atlyss.wiki.gg/wiki/Music)\
     [Ambience](https://atlyss.wiki.gg/wiki/Ambience)
