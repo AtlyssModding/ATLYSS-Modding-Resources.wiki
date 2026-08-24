@@ -48,5 +48,6 @@
     [Quests](https://atlyss.wiki.gg/wiki/Quests)\
     [Music](https://atlyss.wiki.gg/wiki/Music)\
     [Ambience](https://atlyss.wiki.gg/wiki/Ambience)
+- Kiseff Games Archive by Yuka Tanga: [**Google Drive**](https://drive.google.com/drive/folders/1C0mClCrH7XW8qYI0FLEjPfjm0leqlssU?usp=sharing) & [**Mega**](https://mega.nz/folder/kxEUHZRR#Gbi6ZKdfh_qzKX4Ey5nrhw)
 - [Mellodonix YouTube](https://www.youtube.com/channel/UCW1qQXqYp3aKW5S5y6nyGdg) news & guides.
 - [ATLYSS Skill Changes](https://docs.google.com/spreadsheets/d/1fMsHTajsD_v75AY5Bw2ERSvOAltjK9YHUmGRT14DKTg/edit?usp=sharing) by Saito.
