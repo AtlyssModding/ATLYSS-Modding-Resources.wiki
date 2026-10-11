@@ -26,4 +26,4 @@
 - [CustomQuests](https://github.com/Yavamar/CustomQuests/blob/master/ParsedQuest.cs)
   - [QuestBuilder](https://yavamar.github.io/QuestBuilder.html)
 - [Atlyss Custom Emotes](https://github.com/WolfKann/Atlyss-Custom-Emotes/wiki) by WolfKann.
-- [Atlyss Modding Map Making](https://github.com/WolfKann/Atlyss-Modding-Map-Making) by WolfKann.
+- [ATLYSS Custom Map Creation](https://github.com/AtlyssModding/ATLYSS-Custom-Map-Creation/wiki)
