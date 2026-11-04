@@ -1,12 +1,19 @@
 # Programmer Libraries
 - [**EasySettings**](https://thunderstore.io/c/atlyss/p/Nessie/EasySettings/)
 - [**CodeYapper**](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/CodeYapper/)
+  - [CodeYapper Protobuf](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/CodeYapper_Protobuf/)
 - [**Multitool**](https://thunderstore.io/c/atlyss/p/Marioalexsan/Multitool/)
 - [**AtlyssCommandLib**](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/AtlyssCommandLib/) **(BETA)**
 - Ports of existing libraries:
   - [AtlyssGLTF](https://thunderstore.io/c/atlyss/p/Marioalexsan/AtlyssGLTF/)
   - [AtlyssLua](https://thunderstore.io/c/atlyss/p/Marioalexsan/AtlyssLua/)
   - [SQLite4BepInEx](https://thunderstore.io/c/atlyss/p/StuntedRaccoon/SQLite4BepInEx/)
+  - [protobuf net](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/protobuf_net/)
+  - [AutoHookGenPatcher](https://thunderstore.io/c/atlyss/p/Marioalexsan/AutoHookGenPatcher/)
+  - [DetourContext Dispose Fix](https://thunderstore.io/c/atlyss/p/Marioalexsan/DetourContext_Dispose_Fix/)
+  - [ZstdSharp Port](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/ZstdSharp_Port/)
+  - [K4os Compression LZ4](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/K4os_Compression_LZ4/)
+  - [System Runtime CompilerServices Unsafe](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/System_Runtime_CompilerServices_Unsafe/)
 ### Documentation
 - [EasySettings](https://github.com/Nestorboy/ATLYSS-EasySettings/wiki/Examples)
 - [CodeTalker](https://github.com/Soggy-Pancake/CodeTalker/tree/main/Docs)
