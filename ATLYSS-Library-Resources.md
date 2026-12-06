@@ -6,9 +6,11 @@
 - [**AtlyssCommandLib**](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/AtlyssCommandLib/) **(BETA)**
 - Ports of existing libraries:
   - [AtlyssGLTF](https://thunderstore.io/c/atlyss/p/Marioalexsan/AtlyssGLTF/)
+  - [AtlyssPostProcessing](https://thunderstore.io/c/atlyss/p/Marioalexsan/AtlyssPostProcessing/)
   - [AtlyssLua](https://thunderstore.io/c/atlyss/p/Marioalexsan/AtlyssLua/)
   - [SQLite4BepInEx](https://thunderstore.io/c/atlyss/p/StuntedRaccoon/SQLite4BepInEx/)
   - [protobuf net](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/protobuf_net/)
+  - [FixPluginTypesSerialization](https://thunderstore.io/c/atlyss/p/AtlyssModding/FixPluginTypesSerialization/)
   - [AutoHookGenPatcher](https://thunderstore.io/c/atlyss/p/Marioalexsan/AutoHookGenPatcher/)
   - [DetourContext Dispose Fix](https://thunderstore.io/c/atlyss/p/Marioalexsan/DetourContext_Dispose_Fix/)
   - [ZstdSharp Port](https://thunderstore.io/c/atlyss/p/Soggy_Pancake/ZstdSharp_Port/)
@@ -18,7 +20,7 @@
 - [EasySettings](https://github.com/Nestorboy/ATLYSS-EasySettings/wiki/Examples)
 - [CodeTalker](https://github.com/Soggy-Pancake/CodeTalker/tree/main/Docs)
 - [Multitool](https://github.com/Marioalexsan/AtlyssMods/blob/main/Multitool/_Thunderstore/README.md)
-#
+----
 # Creator Libraries
 - [**Homebrewery**](https://thunderstore.io/c/atlyss/p/Catman232/Homebrewery/)
 - [**ModAudio**](https://thunderstore.io/c/atlyss/p/Marioalexsan/ModAudio/)
