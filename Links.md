@@ -9,6 +9,7 @@
   - [Packaging your mods](https://wiki.thunderstore.io/mods/packaging-your-mods)
     - [Structuring your Thunderstore package](https://github.com/ebkr/r2modmanPlus/wiki/Structuring-your-Thunderstore-package)
   - [Updating a package](https://wiki.thunderstore.io/mods/updating-a-package)
+  - [Markdown Guide](https://wiki.thunderstore.io/mods/markdown-guide)
   - [Modpacks and profiles](https://wiki.thunderstore.io/sharing-your-mods/modpacks-and-profiles)
   - [Removing a package](https://wiki.thunderstore.io/moderation/removing-a-package)
   - [Global Rules](https://wiki.thunderstore.io/moderation/global-rules)
@@ -19,15 +20,16 @@
 - [Gale Mod Manager](https://thunderstore.io/c/atlyss/p/Kesomannen/GaleModManager/) ([Github page](https://github.com/Kesomannen/gale))
 #
 ## Discords
+- [**Atlyss Modding Central**](https://discord.gg/hQceRJ7pEW)
+- [**Atlyss: Map Devs**](https://discord.gg/PCryMfmJGw)
 - [**Thunderstore Discord Server**](https://discord.gg/tAFBAsvURm)
-- [**Atlyss Modding Central**](https://discord.gg/hQceRJ7pEW) below is a list of additional ATLYSS servers with modding channels.
-  - [Atlysscord](https://discord.gg/atlyss) (18+ SFW only): `Atlyss Modding` > `#modding-general`
-  - [Jaytwoster's Atlyss Community](https://discord.gg/DGE4t5mPzb) (18+): `Chats` > `#modding`
-  - [Shy RP](https://discord.gg/shyrp) (18+): `Text Channels` > `#modding`
-  - [After Dark Hotel](https://discord.gg/vRaDFHbCUW) (18+): `Technical` > `#atlyss-mods`
-- [Atlyss: Map Devs](https://discord.gg/PCryMfmJGw)
+- [ATLYSScord](https://discord.gg/atlyss) (18+): `Atlyss Modding > #modding-general`
+- [Jaytwoster's Community](https://discord.gg/DGE4t5mPzb) (18+): `Chats > #modding`
+- Hot Springs (18+): Ask for an invite in their lobbies. `Sanctum > #modding-general`
+- [Shy RP](https://discord.gg/shyrp) (18+): `Creative Work! > #modding`
+- [After Dark Hotel](https://discord.gg/vRaDFHbCUW) (18+): `Technical > #atlyss-mods`
 - [ATLYSS Community Wiki](https://discord.gg/yrE4hWM43z)
-- [KisSoft Underground](https://discord.gg/QgCSxVpQ97) (Game development and news, no chats)
+- [KisSoft Underground](https://discord.gg/QgCSxVpQ97) (Read-only, for game previews and updates)
 #
 ## Modded ATLYSS
 - [**Atlyss Template Mod**](https://github.com/Marioalexsan/AtlyssTemplateMod/) by Marioalexsan.
